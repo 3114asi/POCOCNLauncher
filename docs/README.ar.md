@@ -1,0 +1,32 @@
+<div align="center">
+
+# 🚀 POCOCNLauncher — مشغل HyperOS الصيني الرسمي لأجهزة POCO
+
+**استبدل POCO Launcher المحدود بمشغل HyperOS الصيني الرسمي (com.miui.home) مع رسوم متحركة سلسة وأيقونات نظيفة.**
+
+[English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Türkçe](README.tr.md) · [हिन्दी](README.hi.md) · **العربية** · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [فارسی](README.fa.md)
+
+</div>
+
+---
+
+## ✨ لماذا POCOCNLauncher؟
+
+يفتقر POCO Launcher إلى سلاسة النظام الصيني والمجلدات الكبيرة. تعمل هذه الوحدة الشاملة على Magisk / KernelSU / KSU-Next / APatch مع دعم 20 لغة والتحديث التلقائي.
+
+## 📦 التثبيت
+
+نزّل `HOS4_8.01.03.1029` (HyperOS 4) أو `HOS3_7.50.06.2593` (HyperOS 3) من Releases، ثبّته في مدير الروت وأعد التشغيل.
+
+* **HyperOS 4:** `POCOCNLauncher-HOS4_8.01.03.1029.zip` (`update.json`)
+* **HyperOS 3:** `POCOCNLauncher-HOS3_7.50.06.2593.zip` (`update-hos3.json`)
+* 👉 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases)
+
+---
+
+## 💖 ادعم المشروع
+
+كل إصدار يتطلب عشرات الساعات من العمل والاختبار مجاناً وبدون إعلانات. مساهمتك البسيطة تشجعنا على تسريع التحديثات.
+
+* 💳 **Card:** `5324 1030 0026 8490`
+* 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)

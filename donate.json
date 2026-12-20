@@ -1,0 +1,14 @@
+{
+  "project": "POCOCNLauncher",
+  "updatedAt": "2026-12-21",
+  "methods": [
+    {
+      "id": "card_ru",
+      "type": "Bank Card (МИР / Visa / Mastercard)",
+      "label": "Карта / Bank Card",
+      "value": "5324 1030 0026 8490",
+      "raw": "5324103000268490",
+      "note": "Любая сумма — это прямой вклад в новые релизы HyperOS 4 и поддержку проекта без рекламы."
+    }
+  ]
+}

@@ -2,32 +2,31 @@
 
 # 🚀 POCOCNLauncher — Launcher Oficial Chino de HyperOS para POCO
 
-**Reemplaza el POCO Launcher limitado por el launcher oficial chino de HyperOS (`com.miui.home`) con animaciones fluidas, carpetas grandes e iconos CN en HyperOS 3 y HyperOS 4.**
+**Reemplaza el POCO Launcher limitado por el launcher chino oficial de HyperOS (com.miui.home) con animaciones fluidas e iconos CN.**
 
-[English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · **Español** · [Bahasa Indonesia](README.id.md) · [Português](README.pt-BR.md) · [Türkçe](README.tr.md)
+[English](../README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **Español** · [Português](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Türkçe](README.tr.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [فارسی](README.fa.md)
 
 </div>
 
 ---
 
-## ✨ ¿Por qué necesitas POCOCNLauncher?
+## ✨ ¿Por qué POCOCNLauncher?
 
-En las ROMs Global, EEA y RU de **POCO**, el **POCO Launcher** viene recortado: sin animaciones de gama alta, sin recientes estilo iOS en pila, sin carpetas XXL y con marcos blancos en los iconos. Instalar el APK manualmente falla por conflictos de permisos y gestos.
+POCO Launcher carece de animaciones fluidas, recientes en pila estilo iOS y carpetas XXL. Este módulo universal para Magisk / KernelSU / KSU-Next / APatch lo soluciona en un clic, con 20 idiomas y actualización automática.
 
-**POCOCNLauncher** lo soluciona en **un clic** mediante un módulo root universal (**Magisk, KernelSU, KSU-Next y APatch**), 100% reversible.
+## 📦 Instalación
 
-## 📦 Versionado: HyperOS 3 vs HyperOS 4
+Descarga `HOS4_8.01.03.1029` (HyperOS 4) o `HOS3_7.50.06.2593` (HyperOS 3) en Releases, flashea en tu gestor root y reinicia.
 
-| Rama | Formato | Versión actual | Arquitectura | Sistema |
-| :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<versión>` | **`HOS4_8.01.03.1029`** | **Rust / Flutter** | Android 17 / HyperOS 4 Global |
-| **HyperOS 3** | `HOS3_<versión>` | **`HOS3_7.50.06.2593`** | **Java / DEX** | Android 15–16 / HyperOS 3 Global |
+* **HyperOS 4:** `POCOCNLauncher-HOS4_8.01.03.1029.zip` (`update.json`)
+* **HyperOS 3:** `POCOCNLauncher-HOS3_7.50.06.2593.zip` (`update-hos3.json`)
+* 👉 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases)
 
-* 🔄 **Actualización automática:** Pulsa **Actualizar** en KernelSU / Magisk / APatch (`update.json` para HOS4, `update-hos3.json` para HOS3).
-* 🌍 **Instalador multilingüe:** Detecta automáticamente el idioma del sistema.
+---
 
-## 📥 Instalación
+## 💖 Apoyar el proyecto
 
-1. Descarga el ZIP adecuado en [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases).
-2. Instálalo en **Magisk / KernelSU / APatch** y **reinicia**.
-3. Para volver a POCO Launcher, simplemente desactiva o elimina el módulo y reinicia.
+Cada versión requiere decenas de horas de trabajo y pruebas, 100% gratis y sin anuncios. Incluso un pequeño aporte nos motiva a lanzar actualizaciones más rápido.
+
+* 💳 **Card:** `5324 1030 0026 8490`
+* 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)

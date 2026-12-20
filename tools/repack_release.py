@@ -23,8 +23,10 @@ OVERRIDES = {
     "META-INF/com/google/android/updater-script",
     "customize.sh",
     "service.sh",
+    "action.sh",
     "system.prop",
     "module.prop",
+    "webroot/index.html",
 }
 
 PRESETS = {

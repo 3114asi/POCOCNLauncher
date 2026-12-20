@@ -7,10 +7,11 @@
 [![HyperOS](https://img.shields.io/badge/HyperOS-3%20%26%204-blue?style=for-the-badge&logo=xiaomi)](https://github.com/3114asi/POCOCNLauncher/releases)
 [![Root](https://img.shields.io/badge/Magisk%20%7C%20KernelSU%20%7C%20APatch-Universal-green?style=for-the-badge&logo=android)](https://github.com/3114asi/POCOCNLauncher/releases)
 [![Auto Update](https://img.shields.io/badge/OTA%20Update-updateJson%20Enabled-orange?style=for-the-badge)](https://github.com/3114asi/POCOCNLauncher)
-[![Languages](https://img.shields.io/badge/Installer-7%20Languages-purple?style=for-the-badge)](#-multilingual-installer)
+[![Languages](https://img.shields.io/badge/Installer-20%20Languages-purple?style=for-the-badge)](#-multilingual-installer)
+[![Donate](https://img.shields.io/badge/Support-Donate-ff69b4?style=for-the-badge)](DONATE.md)
 
-🌐 **Read in your language:**
-**English** · [Русский](docs/README.ru.md) · [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [Bahasa Indonesia](docs/README.id.md) · [Português](docs/README.pt-BR.md) · [Türkçe](docs/README.tr.md)
+🌐 **Read in your language (20 Languages):**
+**English** · [Русский](docs/README.ru.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [Español](docs/README.es.md) · [Português](docs/README.pt-BR.md) · [Bahasa Indonesia](docs/README.id.md) · [Türkçe](docs/README.tr.md) · [हिन्दी](docs/README.hi.md) · [العربية](docs/README.ar.md) · [Tiếng Việt](docs/README.vi.md) · [ไทย](docs/README.th.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Polski](docs/README.pl.md) · [Українська](docs/README.uk.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [فارسی](docs/README.fa.md)
 
 </div>
 
@@ -40,7 +41,7 @@ If you use a **POCO** smartphone (POCO F7, F6, F5, X7, X6, M-series, etc.) on Gl
 | **Gesture Navigation & Recents Overlay** | Stock | ✅ **Auto-configured (`ro.miui.product.home`)** |
 | **Root Manager Support** | — | 🛡️ **Magisk, KernelSU, KSU-Next & APatch** |
 | **One-Tap Module Updates** | — | 🔄 **Built-in `updateJson` Auto-Update** |
-| **Installer Language** | — | 🌍 **Auto-detects System Language (7 Languages)** |
+| **Installer Language** | — | 🌍 **Auto-detects System Language (20 Languages)** |
 
 ---
 
@@ -82,14 +83,20 @@ Want to go back? Simply **disable or remove** `POCO CN Launcher` in Magisk / Ker
 
 ## 🌍 Multilingual Installer
 
-During installation, `customize.sh` automatically detects your phone's system locale (`persist.sys.locale` / `ro.product.locale`) and prints all status messages, warnings, and instructions in your native language:
-* 🇬🇧 **English** *(Default fallback for any unsupported language)*
-* 🇷🇺 **Русский** (`ru`)
-* 🇨🇳 **简体中文** (`zh`)
-* 🇪🇸 **Español** (`es`)
-* 🇧🇷 **Português** (`pt`)
-* 🇮🇩 **Bahasa Indonesia** (`id`)
-* 🇹🇷 **Türkçe** (`tr`)
+During installation, `customize.sh` automatically detects your phone's system locale (`persist.sys.locale` / `ro.product.locale`) and prints all status messages, warnings, and instructions in your native language (**20 languages**, with English fallback):
+`en` · `ru` · `zh-CN` · `zh-TW` · `es` · `pt` · `id` · `tr` · `hi` · `ar` · `vi` · `th` · `de` · `fr` · `it` · `pl` · `uk` · `ja` · `ko` · `fa`
+
+---
+
+## 💖 Support the Project
+
+Behind every release are dozens of hours of work: extracting official CN HyperOS 4/3 firmware, adapting the Rust/Flutter runtime, testing Magisk/KernelSU/APatch compatibility, and maintaining 20 languages — **100% free and with zero ads**.
+
+> 💭 *Even a small contribution isn't just a transfer — it's a signal that smooth flagship animations bring joy to your screen every day, and the best motivation to ship new HyperOS updates faster.*
+
+* 💳 **Bank Card:** `5324 1030 0026 8490`
+* 📱 **Inside the Module:** Tap the **WebUI / Action** button on the module card (right before the Update button) to open the interactive payment page and copy details in one tap!
+* 📄 **Full Details:** [DONATE.md](DONATE.md) (payment methods are synced via [`donate.json`](donate.json)).
 
 ---
 
