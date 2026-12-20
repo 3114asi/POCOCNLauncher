@@ -19,7 +19,7 @@
 
 ## ✨ Why Do You Need POCOCNLauncher?
 
-If you use a **POCO** smartphone (POCO F7, F6, F5, X7, X6, M-series, etc.) on Global, EEA, or RU HyperOS ROMs, you know that **POCO Launcher** (`com.mi.android.globallauncher`) is heavily limited compared to Xiaomi's flagship **HyperOS System Launcher** (`com.miui.home`):
+If you use a **POCO** smartphone (POCO F8 / F8 Pro / F8 Ultra, F7, F6, X8 / X8 Pro, X7, X6, M8-series, etc.) on Global, EEA, or RU HyperOS ROMs, you know that **POCO Launcher** (`com.mi.android.globallauncher`) is heavily limited compared to Xiaomi's flagship **HyperOS System Launcher** (`com.miui.home`):
 
 * 🐌 **Missing flagship animations** — no smooth app open/close physics, no blur/glass transitions, and fewer customization options.
 * 📁 **Limited folders & layout** — no enlarged XXL folders, no advanced icon sizing, and no stacked/iOS-style Recents.
@@ -104,7 +104,7 @@ Behind every release are dozens of hours of work: extracting official CN HyperOS
 ## ❓ FAQ
 
 <details>
-<summary><b>Will this work on POCO F7 / F6 / F5 / X7 Pro / X6 Pro?</b></summary>
+<summary><b>Will this work on POCO F8 / F7 / F6 / X8 Pro / X7 Pro / M8?</b></summary>
 
 Yes! It is designed for POCO devices running Global, EEA, RU, ID, TR, or TW HyperOS 3 / HyperOS 4 ROMs. It hides `MiLauncherGlobal` systemlessly and injects `HyperOSLauncher` (`com.miui.home`) with proper `privapp-permissions` and Recents overlay.
 </details>
@@ -126,6 +126,6 @@ Yes! Every release includes `updateJson` pointing directly to `update.json` (HOS
 <details>
 <summary>🔍 <b>Keywords & Tags (SEO)</b></summary>
 
-`POCO CN Launcher`, `POCOCNLauncher`, `HyperOS CN Launcher for POCO`, `MiuiHome for POCO`, `HyperOS 4 Launcher Magisk Module`, `HyperOS 3 Launcher KernelSU Module`, `Replace POCO Launcher with HyperOS Launcher`, `POCO F7 CN Launcher`, `com.miui.home`, `MiLauncherGlobal`, `Stacked Recents POCO`, `HyperOS Smooth Animations`, `KernelSU Next`, `APatch`, `Magisk`.
+`POCO CN Launcher`, `POCOCNLauncher`, `HyperOS CN Launcher for POCO`, `MiuiHome for POCO`, `HyperOS 4 Launcher Magisk Module`, `HyperOS 3 Launcher KernelSU Module`, `Replace POCO Launcher with HyperOS Launcher`, `POCO F8 CN Launcher`, `POCO F7 CN Launcher`, `POCO X8 Pro CN Launcher`, `POCO M8 HyperOS Launcher`, `com.miui.home`, `MiLauncherGlobal`, `Stacked Recents POCO`, `HyperOS Smooth Animations`, `KernelSU Next`, `APatch`, `Magisk`.
 
 </details>
