@@ -1,11 +1,9 @@
 #!/system/bin/sh
 # Action button handler (KernelSU / Magisk 27+ / APatch)
-# Opens the project support & payment page and prints current details.
-
-DONATE_URL="https://github.com/3114asi/POCOCNLauncher/blob/main/DONATE.md"
+# Prints module status and support details directly in the terminal.
 
 echo "=========================================="
-echo "  POCOCNLauncher — Support & Updates"
+echo "  POCOCNLauncher — Status & Support"
 echo "=========================================="
 echo ""
 
@@ -27,8 +25,5 @@ echo "the project so updates stay fast and ad-free."
 echo ""
 echo "International Card (Mastercard): 5324 1030 0026 8490"
 echo "Russian Card (MIR):              2204 3206 8152 8073"
-echo "Opening support page..."
+echo "Support page: https://3114asi.github.io/POCOCNLauncher/donate.html"
 echo ""
-
-am start -a android.intent.action.VIEW -d "$DONATE_URL" >/dev/null 2>&1 || \
-  echo "Open in browser: $DONATE_URL"

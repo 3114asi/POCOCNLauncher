@@ -5,4 +5,4 @@ versionCode=@MODULE_VERSION_CODE@
 author=3114asi
 description=@MODULE_DESCRIPTION@
 updateJson=@UPDATE_JSON@
-donate=https://github.com/3114asi/POCOCNLauncher/blob/main/DONATE.md
+donate=https://3114asi.github.io/POCOCNLauncher/donate.html

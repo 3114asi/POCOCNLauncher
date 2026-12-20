@@ -1,8 +1,11 @@
 # Changelog
 
-## 2026-12-21 — Native Module Card Donate, WebUI Diagnostics Fix & Header Cleanup
-* **Module Card Donate (`module.prop`):**
-  * Added `donate=https://github.com/3114asi/POCOCNLauncher/blob/main/DONATE.md` to `module.prop.in` (and `tools/repack_release.py`), enabling the native Donate button directly on the module card in supported root managers (such as KernelSU-Next) alongside Action/WebUI/Update.
+## 2026-12-21 — Standalone Donate Page, Terminal-Only Action & WebUI Fixes
+* **Standalone Support Page (`docs/donate.html`):**
+  * Created a dedicated, standalone light-theme support page hosted via GitHub Pages (`https://3114asi.github.io/POCOCNLauncher/donate.html`) with live-synced payment details from `donate.json`, interactive contribution tiers, one-tap copy, and multilingual support (`ru`, `en`, `uk`, `zh`).
+  * Updated `donate=` in `module.prop` (`module.prop.in`) to open this dedicated page instead of the GitHub repository markdown view.
+* **Terminal-Only `action.sh`:**
+  * Removed automatic `am start` browser redirect from `action.sh` so the first module button prints status and payment details cleanly in the root manager terminal.
 * **WebUI Diagnostics Fix (`webroot/index.html`):**
   * Fixed the `ksu.exec()` shell command builder from `.join("; ")` to `.join("\n")`, eliminating the POSIX `sh` syntax error (`then;` / `else;`) that caused false missing-component errors for `Hybrid-Mount` and `com.miui.home`.
   * Removed the redundant `$` button and donate modal from the WebUI diagnostics header (keeping the `💖 DONATE.md` link in the bottom card) and fixed title/subtitle flex truncation so it no longer overlaps the language selector.
