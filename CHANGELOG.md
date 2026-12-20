@@ -1,5 +1,9 @@
 # Changelog
 
+## HOS4_8.01.03.1036 (2026-12-21)
+* **HyperOS 4 Branch (`update.json`):**
+  * Updated CN HyperOS Launcher to `8.01.03.1036` (`RELEASE-8.01.03.1036-261123-12141725-R`, `versionCode: 801031036`).
+
 ## 2026-12-21 — Standalone Donate Page, Terminal-Only Action & WebUI Fixes
 * **Slimmer HOS4 Package (`tools/repack_release.py`):**
   * Excluded bundled Rust/Flutter runtime files (`.rust_runtime`, `hyperos.rustruntime_v5.xml`, `hyperos.rustruntime.jar`, `libhyper_os_flutter.so`) from the HOS4 release ZIP, as HyperOS 4 Global ROMs already ship `hyperos.rustruntime.v3` / `v5` natively.
