@@ -2,7 +2,7 @@
 
 ## 2026-12-21 — Standalone Donate Page, Terminal-Only Action & WebUI Fixes
 * **Standalone Support Page (`docs/donate.html`):**
-  * Created a dedicated, standalone light-theme support page hosted via GitHub Pages (`https://3114asi.github.io/POCOCNLauncher/donate.html`) with live-synced payment details from `donate.json`, interactive contribution tiers, one-tap copy, and multilingual support (`ru`, `en`, `uk`, `zh`).
+  * Created a dedicated, standalone light-theme support page hosted via GitHub Pages (`https://3114asi.github.io/POCOCNLauncher/donate.html`) with live-synced payment details from `donate.json`, interactive contribution tiers, one-tap copy, and full **20-language** localization (including RTL for `ar`/`fa`).
   * Updated `donate=` in `module.prop` (`module.prop.in`) to open this dedicated page instead of the GitHub repository markdown view.
 * **Terminal-Only `action.sh`:**
   * Removed automatic `am start` browser redirect from `action.sh` so the first module button prints status and payment details cleanly in the root manager terminal.
