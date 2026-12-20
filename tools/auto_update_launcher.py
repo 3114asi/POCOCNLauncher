@@ -91,13 +91,17 @@ def resolve_apk_url(opener: urllib.request.OpenerDirector, dl_started_url: str) 
     return html.unescape(m.group(1))
 
 
-def download_apk(opener: urllib.request.OpenerDirector, apk_url: str, dest: Path) -> None:
-    with opener.open(apk_url, timeout=180) as resp, dest.open("wb") as f:
+def download_file(opener: urllib.request.OpenerDirector, url: str, dest: Path) -> None:
+    with opener.open(url, timeout=180) as resp, dest.open("wb") as f:
         while True:
             chunk = resp.read(1024 * 256)
             if not chunk:
                 break
             f.write(chunk)
+
+
+def download_apk(opener: urllib.request.OpenerDirector, apk_url: str, dest: Path) -> None:
+    download_file(opener, apk_url, dest)
     if not zipfile.is_zipfile(dest) or dest.stat().st_size < 10_000_000:
         raise RuntimeError(f"Downloaded file is not a valid launcher APK: {dest}")
     with zipfile.ZipFile(dest, "r") as zf:
@@ -180,6 +184,18 @@ def main() -> None:
         download_apk(opener, apk_url, apk_path)
         print(f"[+] Downloaded valid APK ({apk_path.stat().st_size} bytes)")
 
+        # Check if default_source exists locally; if not (e.g. GitHub Actions), fetch previous release ZIP
+        m_src = re.search(r'"hos4":\s*\{[^}]*"default_source":\s*"([^"]+)"', REPACK_PY.read_text(encoding="utf-8"), flags=re.DOTALL)
+        local_src = Path(m_src.group(1)) if m_src else None
+        source_args: list[str] = []
+        if not local_src or not local_src.is_file():
+            base_zip = Path(tmpdir) / "base_hos4.zip"
+            print(f"[+] Local base ZIP missing, downloading from {uj['zipUrl']}...")
+            download_file(opener, uj["zipUrl"], base_zip)
+            if not zipfile.is_zipfile(base_zip):
+                raise RuntimeError(f"Downloaded base ZIP is invalid: {uj['zipUrl']}")
+            source_args = ["--source", str(base_zip)]
+
         update_repo_files(cur_ver, short_ver, target_code, full_ver)
 
         cmd = [
@@ -187,6 +203,7 @@ def main() -> None:
             str(REPACK_PY),
             "--branch",
             "hos4",
+            *source_args,
             "--apk",
             str(apk_path),
             "--launcher-version-name",

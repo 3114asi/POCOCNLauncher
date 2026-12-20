@@ -1,6 +1,8 @@
 # Changelog
 
 ## HOS4_8.01.03.1036 (2026-12-21)
+* **Autonomous GitHub Actions Auto-Updater (`.github/workflows/auto-update.yml`):**
+  * Added scheduled workflow (every 6 hours + manual `workflow_dispatch`) that runs `tools/auto_update_launcher.py --publish` in the cloud, falling back to the current `update.json` release ZIP when no local base archive is present.
 * **HyperOS 4 Branch (`update.json`):**
   * Updated CN HyperOS Launcher to `8.01.03.1036` (`RELEASE-8.01.03.1036-261123-12141725-R`, `versionCode: 801031036`).
 
@@ -28,6 +30,8 @@
   * Separated **International Card (Mastercard)** (`5324 1030 0026 8490`) and **Russian Card (МИР)** (`2204 3206 8152 8073`).
 
 ## HOS4_8.01.03.1029 (2026-12-21)
+* **Autonomous GitHub Actions Auto-Updater (`.github/workflows/auto-update.yml`):**
+  * Added scheduled workflow (every 6 hours + manual `workflow_dispatch`) that runs `tools/auto_update_launcher.py --publish` in the cloud, falling back to the current `update.json` release ZIP when no local base archive is present.
 * **HyperOS 4 Branch (`update.json`):**
   * Official CN HyperOS Launcher `8.01.03.1029` (`RELEASE-8.01.03.1029-261123-12081903-R`, `versionCode: 801031029`).
   * Bundled official Rust/Flutter runtime (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`) with `rust.runtime_active=1`.
