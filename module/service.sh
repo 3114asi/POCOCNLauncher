@@ -1,0 +1,81 @@
+#!/system/bin/sh
+# Universal boot service for Magisk / KernelSU / KernelSU-Next / APatch:
+# 1. Enables rust.runtime_active=1 when .rust_runtime is bundled (HOS4).
+# 2. Assigns com.miui.home as the default HOME role holder.
+# 3. On KernelSU/KernelSU-Next, ensures umount_modules=false for com.miui.home
+#    and com.miui.personalassistant so mounted system files remain visible.
+
+MODDIR=${0%/*}
+HOME_PKG=com.miui.home
+APPVAULT_PKG=com.miui.personalassistant
+ROLE=android.app.role.HOME
+HAS_APPVAULT=0
+[ -f "$MODDIR/system/product/priv-app/MIUIPersonalAssistant/MIUIPersonalAssistant.apk" ] && HAS_APPVAULT=1
+
+set_prop_safe() {
+  for rp in "$(command -v resetprop 2>/dev/null)" /data/adb/ksu/bin/resetprop /data/adb/magisk/resetprop /data/adb/ap/bin/resetprop; do
+    if [ -n "$rp" ] && [ -x "$rp" ]; then
+      "$rp" -n "$1" "$2" >/dev/null 2>&1 && return 0
+    fi
+  done
+  setprop "$1" "$2" >/dev/null 2>&1 || true
+}
+
+if [ -f "$MODDIR/.rust_runtime" ]; then
+  set_prop_safe rust.runtime_active 1
+fi
+
+KSUD_BIN=""
+for k in "$(command -v ksud 2>/dev/null)" /data/adb/ksud /data/adb/ksu/bin/ksud; do
+  if [ -n "$k" ] && [ -x "$k" ]; then
+    KSUD_BIN="$k"
+    break
+  fi
+done
+
+ensure_no_umount() {
+  pkg="$1"
+  [ -n "$KSUD_BIN" ] || return 0
+  prof=$("$KSUD_BIN" profile get "$pkg" 2>/dev/null) || return 1
+  uid=$(printf '%s\n' "$prof" | sed -n 's/.*"uid":[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n 1)
+  [ -n "$uid" ] || return 1
+  if printf '%s\n' "$prof" | grep -q '"umount_modules":[[:space:]]*false' && \
+     printf '%s\n' "$prof" | grep -q '"stored":[[:space:]]*true'; then
+    return 0
+  fi
+  printf '{"key":"%s","uid":%s,"stored":true,"allow_su":false,"non_root":{"use_default":false,"umount_modules":false}}\n' "$pkg" "$uid" | \
+    "$KSUD_BIN" profile set - >/dev/null 2>&1 || return 1
+  am force-stop "$pkg" >/dev/null 2>&1 || true
+  return 0
+}
+
+home_prof_done=0
+home_role_done=0
+av_done=0
+[ -z "$KSUD_BIN" ] && { home_prof_done=1; av_done=1; }
+[ "$HAS_APPVAULT" -eq 0 ] && av_done=1
+
+i=0
+while [ $i -lt 120 ]; do
+  if [ "$home_prof_done" -eq 0 ] || [ "$home_role_done" -eq 0 ]; then
+    if pm path "$HOME_PKG" >/dev/null 2>&1; then
+      if [ "$home_prof_done" -eq 0 ]; then
+        ensure_no_umount "$HOME_PKG" && home_prof_done=1
+      fi
+      if [ "$home_role_done" -eq 0 ]; then
+        holder=$(cmd role get-role-holders --user 0 "$ROLE" 2>/dev/null)
+        if [ "$holder" != "$HOME_PKG" ]; then
+          cmd role add-role-holder --user 0 "$ROLE" "$HOME_PKG" >/dev/null 2>&1 || true
+          holder=$(cmd role get-role-holders --user 0 "$ROLE" 2>/dev/null)
+        fi
+        [ "$holder" = "$HOME_PKG" ] && home_role_done=1
+      fi
+    fi
+  fi
+  if [ "$av_done" -eq 0 ] && pm path "$APPVAULT_PKG" >/dev/null 2>&1; then
+    ensure_no_umount "$APPVAULT_PKG" && av_done=1
+  fi
+  [ "$home_prof_done" -eq 1 ] && [ "$home_role_done" -eq 1 ] && [ "$av_done" -eq 1 ] && exit 0
+  sleep 1
+  i=$((i + 1))
+done

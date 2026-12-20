@@ -1,0 +1,7 @@
+id=poco_cn_launcher
+name=POCO CN Launcher (HyperOS)
+version=@MODULE_VERSION@
+versionCode=@MODULE_VERSION_CODE@
+author=3114asi
+description=@MODULE_DESCRIPTION@
+updateJson=@UPDATE_JSON@

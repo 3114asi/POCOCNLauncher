@@ -1,0 +1,2 @@
+# Enables system HyperOS launcher for Theme Store and stock Recents overlay
+ro.miui.product.home=com.miui.home

@@ -1,0 +1,123 @@
+<div align="center">
+
+# 🚀 POCOCNLauncher — Official HyperOS CN Launcher for POCO
+
+**Replace the stripped-down Global POCO Launcher with the smooth, feature-rich Chinese HyperOS System Launcher (`com.miui.home`) on HyperOS 3 & HyperOS 4.**
+
+[![HyperOS](https://img.shields.io/badge/HyperOS-3%20%26%204-blue?style=for-the-badge&logo=xiaomi)](https://github.com/3114asi/POCOCNLauncher/releases)
+[![Root](https://img.shields.io/badge/Magisk%20%7C%20KernelSU%20%7C%20APatch-Universal-green?style=for-the-badge&logo=android)](https://github.com/3114asi/POCOCNLauncher/releases)
+[![Auto Update](https://img.shields.io/badge/OTA%20Update-updateJson%20Enabled-orange?style=for-the-badge)](https://github.com/3114asi/POCOCNLauncher)
+[![Languages](https://img.shields.io/badge/Installer-7%20Languages-purple?style=for-the-badge)](#-multilingual-installer)
+
+🌐 **Read in your language:**
+**English** · [Русский](docs/README.ru.md) · [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [Bahasa Indonesia](docs/README.id.md) · [Português](docs/README.pt-BR.md) · [Türkçe](docs/README.tr.md)
+
+</div>
+
+---
+
+## ✨ Why Do You Need POCOCNLauncher?
+
+If you use a **POCO** smartphone (POCO F7, F6, F5, X7, X6, M-series, etc.) on Global, EEA, or RU HyperOS ROMs, you know that **POCO Launcher** (`com.mi.android.globallauncher`) is heavily limited compared to Xiaomi's flagship **HyperOS System Launcher** (`com.miui.home`):
+
+* 🐌 **Missing flagship animations** — no smooth app open/close physics, no blur/glass transitions, and fewer customization options.
+* 📁 **Limited folders & layout** — no enlarged XXL folders, no advanced icon sizing, and no stacked/iOS-style Recents.
+* 🎨 **Global icon borders** — ugly white/colored frames around third-party icons instead of clean Chinese HyperOS icons.
+* ⚠️ **Manual APK installs fail** — installing `MiuiHome.apk` manually crashes with `INSTALL_FAILED_CONFLICTING_PROVIDER`, missing `priv-app` permissions, or broken gesture navigation (Recents).
+
+**POCOCNLauncher** solves all of this in **one click** as a clean, systemless root module — **no ROM flashing required, and 100% reversible!**
+
+---
+
+## 🔥 Key Features
+
+| Feature | Stock POCO Launcher | 🚀 **POCOCNLauncher** |
+| :--- | :---: | :---: |
+| **App Opening & Closing Physics** | Basic | ✨ **Flagship HyperOS Smooth Animations** |
+| **Recents / Task Manager** | Vertical / Basic | 📱 **Stacked (iOS-style), Horizontal & Grid** |
+| **Super Folders (XXL / 2x2 / 3x3)** | ❌ Limited | ✅ **Full Support** |
+| **CN Icons & Default Theme** | White borders | 🎨 **Clean Official CN Icons (No Borders)** |
+| **Gesture Navigation & Recents Overlay** | Stock | ✅ **Auto-configured (`ro.miui.product.home`)** |
+| **Root Manager Support** | — | 🛡️ **Magisk, KernelSU, KSU-Next & APatch** |
+| **One-Tap Module Updates** | — | 🔄 **Built-in `updateJson` Auto-Update** |
+| **Installer Language** | — | 🌍 **Auto-detects System Language (7 Languages)** |
+
+---
+
+## 📦 Versioning: HyperOS 3 vs HyperOS 4
+
+HyperOS 3 and HyperOS 4 use completely different launcher architectures, so **POCOCNLauncher** maintains two dedicated release branches using the exact version from the official launcher APK:
+
+| Branch | Version Format | Current Release | Architecture | Target System |
+| :--- | :--- | :--- | :--- | :--- |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1029`** | **Rust / Flutter** (`.rust_runtime` bundled) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Final stable HOS3 build) | Android 15–16 / HyperOS 3 Global, EEA, RU |
+
+> 🔄 **Smart Branch Auto-Updates:**
+> * Installing **`HOS4_*`** configures `update.json` — pressing **Update** in KernelSU / Magisk / APatch will only fetch newer **HyperOS 4** releases.
+> * Installing **`HOS3_*`** configures `update-hos3.json` — pressing **Update** keeps you safely on the **HyperOS 3** branch!
+
+---
+
+## 📥 Download & Installation
+
+### 1. Download the right ZIP for your ROM
+👉 Go to [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) and download:
+* `POCOCNLauncher-HOS4_8.01.03.1029.zip` — for **HyperOS 4**
+* `POCOCNLauncher-HOS3_7.50.06.2593.zip` — for **HyperOS 3**
+
+### 2. Flash in your Root Manager
+* **Magisk / APatch:** Open Manager → **Modules** → **Install from storage** → select the ZIP → **Reboot**.
+* **KernelSU / KernelSU-Next:**
+  1. *(Recommended for KSU-Next)* Ensure a metamodule like **Hybrid-Mount** (or OverlayFS) is installed so `/product/priv-app` mounts properly.
+  2. Open KernelSU → **Modules** → **Install** → select the ZIP → **Reboot**.
+  3. On first boot, the module automatically sets `com.miui.home` as your default `HOME` role and configures `umount_modules=false` for `com.miui.home` in KSU!
+
+> ⚠️ **Note for Hybrid-Mount users when updating:** After updating the module, run `sync; sync` before rebooting (or reboot twice) to ensure F2FS flushes all mounted APK files cleanly.
+
+### 3. How to Uninstall / Restore POCO Launcher
+Want to go back? Simply **disable or remove** `POCO CN Launcher` in Magisk / KernelSU / APatch and **reboot**. Your original POCO Launcher will be restored immediately with zero leftover changes.
+
+---
+
+## 🌍 Multilingual Installer
+
+During installation, `customize.sh` automatically detects your phone's system locale (`persist.sys.locale` / `ro.product.locale`) and prints all status messages, warnings, and instructions in your native language:
+* 🇬🇧 **English** *(Default fallback for any unsupported language)*
+* 🇷🇺 **Русский** (`ru`)
+* 🇨🇳 **简体中文** (`zh`)
+* 🇪🇸 **Español** (`es`)
+* 🇧🇷 **Português** (`pt`)
+* 🇮🇩 **Bahasa Indonesia** (`id`)
+* 🇹🇷 **Türkçe** (`tr`)
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>Will this work on POCO F7 / F6 / F5 / X7 Pro / X6 Pro?</b></summary>
+
+Yes! It is designed for POCO devices running Global, EEA, RU, ID, TR, or TW HyperOS 3 / HyperOS 4 ROMs. It hides `MiLauncherGlobal` systemlessly and injects `HyperOSLauncher` (`com.miui.home`) with proper `privapp-permissions` and Recents overlay.
+</details>
+
+<details>
+<summary><b>Why is HyperOS 4 larger (~174 MB) than HyperOS 3 (~97 MB)?</b></summary>
+
+Starting with HyperOS 4, Xiaomi migrated parts of the System Launcher to a **Rust/Flutter** engine (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`). Global POCO ROMs do not ship these libraries, so the `HOS4_*` module bundles the official runtime cleanly inside the module.
+</details>
+
+<details>
+<summary><b>Does the "Update" button in KernelSU / Magisk work?</b></summary>
+
+Yes! Every release includes `updateJson` pointing directly to `update.json` (HOS4) or `update-hos3.json` (HOS3). Just tap **Update** inside your root manager whenever a new launcher version is released.
+</details>
+
+---
+
+<details>
+<summary>🔍 <b>Keywords & Tags (SEO)</b></summary>
+
+`POCO CN Launcher`, `POCOCNLauncher`, `HyperOS CN Launcher for POCO`, `MiuiHome for POCO`, `HyperOS 4 Launcher Magisk Module`, `HyperOS 3 Launcher KernelSU Module`, `Replace POCO Launcher with HyperOS Launcher`, `POCO F7 CN Launcher`, `com.miui.home`, `MiLauncherGlobal`, `Stacked Recents POCO`, `HyperOS Smooth Animations`, `KernelSU Next`, `APatch`, `Magisk`.
+
+</details>
