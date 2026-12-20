@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — Native Module Card Donate, WebUI Diagnostics Fix & Header Cleanup
+* **Module Card Donate (`module.prop`):**
+  * Added `donate=https://github.com/3114asi/POCOCNLauncher/blob/main/DONATE.md` to `module.prop.in` (and `tools/repack_release.py`), enabling the native Donate button directly on the module card in supported root managers (such as KernelSU-Next) alongside Action/WebUI/Update.
+* **WebUI Diagnostics Fix (`webroot/index.html`):**
+  * Fixed the `ksu.exec()` shell command builder from `.join("; ")` to `.join("\n")`, eliminating the POSIX `sh` syntax error (`then;` / `else;`) that caused false missing-component errors for `Hybrid-Mount` and `com.miui.home`.
+  * Removed the redundant `$` button and donate modal from the WebUI diagnostics header (keeping the `💖 DONATE.md` link in the bottom card) and fixed title/subtitle flex truncation so it no longer overlaps the language selector.
+
 ## 2026-12-21 — Diagnostics WebUI, Hybrid-Mount Check & Dual Donate
 * **Installer (`customize.sh`) & Boot Service (`service.sh`):**
   * Added an immediate localized `"Installing POCOCNLauncher... Please wait."` banner at the start of `customize.sh` so installation never looks frozen.

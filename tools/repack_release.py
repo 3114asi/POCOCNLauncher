@@ -57,7 +57,7 @@ PRESETS = {
 
 def build_module_prop(orig_prop: str, preset: dict) -> bytes:
     extra_lines = []
-    skip_keys = {"id", "name", "version", "versionCode", "author", "description", "updateJson"}
+    skip_keys = {"id", "name", "version", "versionCode", "author", "description", "updateJson", "donate"}
     for line in orig_prop.splitlines():
         if "=" in line:
             k = line.split("=", 1)[0].strip()
