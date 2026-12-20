@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-21 — Standalone Donate Page, Terminal-Only Action & WebUI Fixes
+* **Slimmer HOS4 Package (`tools/repack_release.py`):**
+  * Excluded bundled Rust/Flutter runtime files (`.rust_runtime`, `hyperos.rustruntime_v5.xml`, `hyperos.rustruntime.jar`, `libhyper_os_flutter.so`) from the HOS4 release ZIP, as HyperOS 4 Global ROMs already ship `hyperos.rustruntime.v3` / `v5` natively.
 * **Standalone Support Page (`docs/donate.html`):**
   * Created a dedicated, standalone light-theme support page hosted via GitHub Pages (`https://3114asi.github.io/POCOCNLauncher/donate.html`) with live-synced payment details from `donate.json`, interactive contribution tiers, one-tap copy, and full **20-language** localization (including RTL for `ar`/`fa`).
   * Updated `donate=` in `module.prop` (`module.prop.in`) to open this dedicated page instead of the GitHub repository markdown view.

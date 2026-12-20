@@ -29,6 +29,13 @@ OVERRIDES = {
     "webroot/index.html",
 }
 
+EXCLUDE_PATHS = {
+    ".rust_runtime",
+    "system/product/etc/permissions/hyperos.rustruntime_v5.xml",
+    "system/system_ext/framework/hyperos.rustruntime.jar",
+    "system/system_ext/lib64/libhyper_os_flutter.so",
+}
+
 PRESETS = {
     "hos3": {
         "version": "HOS3_7.50.06.2593",
@@ -47,7 +54,7 @@ PRESETS = {
         "update_json": f"{REPO_RAW_BASE}/update.json",
         "description": (
             "Universal Magisk/KernelSU/APatch module replacing POCO Launcher with "
-            "official HyperOS 4 CN Mi Launcher (com.miui.home 8.01.03.1029, Rust/Flutter + runtime), "
+            "official HyperOS 4 CN Mi Launcher (com.miui.home 8.01.03.1029, uses system Rust/Flutter runtime), "
             "CN icons/theme, Recents/gestures & privapp permissions. Disable/remove to restore POCO Launcher."
         ),
         "default_source": "/home/ediskrad/Документы/Программирование/HOSF7/userspace/modules/hosf7-mi-launcher-v1.5-8.01.03.1029.zip",
@@ -57,7 +64,7 @@ PRESETS = {
 
 def build_module_prop(orig_prop: str, preset: dict) -> bytes:
     extra_lines = []
-    skip_keys = {"id", "name", "version", "versionCode", "author", "description", "updateJson", "donate"}
+    skip_keys = {"id", "name", "version", "versionCode", "author", "description", "updateJson", "donate", "rustRuntimeBundled"}
     for line in orig_prop.splitlines():
         if "=" in line:
             k = line.split("=", 1)[0].strip()
@@ -87,7 +94,7 @@ def repack(branch: str, source_zip: Path, out_zip: Path) -> None:
         orig_prop = zin.read("module.prop").decode("utf-8", errors="replace")
 
         for item in zin.infolist():
-            if item.filename in OVERRIDES or item.is_dir():
+            if item.filename in OVERRIDES or item.filename in EXCLUDE_PATHS or item.is_dir():
                 continue
             data = zin.read(item.filename)
             zi = zipfile.ZipInfo(item.filename, date_time=(1980, 1, 1, 0, 0, 0))
