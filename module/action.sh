@@ -9,8 +9,13 @@ echo "  POCOCNLauncher — Support & Updates"
 echo "=========================================="
 echo ""
 
+IS_MAGISK=0
+if [ ! -x /data/adb/ksud ] && [ ! -x /data/adb/ksu/bin/ksud ] && [ ! -d /data/adb/ap ] && { command -v magisk >/dev/null 2>&1 || [ -d /data/adb/magisk ]; }; then
+  IS_MAGISK=1
+fi
+
 HM_DIR=/data/adb/modules/hybrid_mount
-if [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+if [ "$IS_MAGISK" -eq 0 ] && { [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; }; then
   echo "[!] WARNING: Hybrid-Mount is NOT installed or is disabled!"
   echo "[!] Install Hybrid-Mount for proper POCOCNLauncher operation."
   echo ""

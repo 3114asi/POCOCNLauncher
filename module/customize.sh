@@ -639,6 +639,7 @@ msg() {
 ui_print "$(msg installing)"
 
 IS_KSU=0
+IS_MAGISK=0
 MGR_NAME="Magisk"
 if [ -n "$KSU" ] || [ -n "$KERNELSU_VER" ]; then
   IS_KSU=1
@@ -646,7 +647,10 @@ if [ -n "$KSU" ] || [ -n "$KERNELSU_VER" ]; then
 elif [ -n "$APATCH" ]; then
   MGR_NAME="APatch${APATCH_VER:+ ($APATCH_VER)}"
 elif [ -n "$MAGISK_VER" ]; then
+  IS_MAGISK=1
   MGR_NAME="Magisk ($MAGISK_VER)"
+else
+  IS_MAGISK=1
 fi
 
 device=$(getprop ro.product.device)
@@ -763,19 +767,21 @@ rm -rf /data/system/package_cache/*/HyperOSLauncher* \
 rm -f /data/adb/service.d/poco_hyperos_launcher_guard.sh
 pm enable --user 0 "$POCO_PKG" >/dev/null 2>&1 || true
 
-if [ -d "/data/adb/modules/$MY_ID" ] && [ -e /data/adb/modules/hybrid_mount ]; then
-  ui_print "$(msg hybrid_warn)"
-fi
+if [ "$IS_MAGISK" -eq 0 ]; then
+  if [ -d "/data/adb/modules/$MY_ID" ] && [ -e /data/adb/modules/hybrid_mount ]; then
+    ui_print "$(msg hybrid_warn)"
+  fi
 
-HM_DIR=/data/adb/modules/hybrid_mount
-HM_UPD=/data/adb/modules_update/hybrid_mount
-if [ -d "$HM_UPD" ] && [ ! -f "$HM_UPD/remove" ]; then
-  :
-elif [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
-  ui_print "!"
-  ui_print "$(msg hybrid_missing1)"
-  ui_print "$(msg hybrid_missing2)"
-  ui_print "!"
+  HM_DIR=/data/adb/modules/hybrid_mount
+  HM_UPD=/data/adb/modules_update/hybrid_mount
+  if [ -d "$HM_UPD" ] && [ ! -f "$HM_UPD/remove" ]; then
+    :
+  elif [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+    ui_print "!"
+    ui_print "$(msg hybrid_missing1)"
+    ui_print "$(msg hybrid_missing2)"
+    ui_print "!"
+  fi
 fi
 
 ui_print "$(msg done1)"

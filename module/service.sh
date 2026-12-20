@@ -25,11 +25,27 @@ if [ -f "$MODDIR/.rust_runtime" ]; then
   set_prop_safe rust.runtime_active 1
 fi
 
-# Check Hybrid-Mount presence and reflect status in module.prop & log
+# Detect root manager (Magisk uses built-in Magic Mount; KSU/APatch require Hybrid-Mount)
+KSUD_BIN=""
+for k in "$(command -v ksud 2>/dev/null)" /data/adb/ksud /data/adb/ksu/bin/ksud; do
+  if [ -n "$k" ] && [ -x "$k" ]; then
+    KSUD_BIN="$k"
+    break
+  fi
+done
+
+IS_MAGISK=0
+if [ -z "$KSUD_BIN" ] && [ ! -d /data/adb/ap ] && { command -v magisk >/dev/null 2>&1 || [ -d /data/adb/magisk ]; }; then
+  IS_MAGISK=1
+fi
+
+# Check Hybrid-Mount presence (only on KernelSU / APatch) and reflect status in module.prop & log
 HM_DIR=/data/adb/modules/hybrid_mount
 HM_MISSING=0
-if [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
-  HM_MISSING=1
+if [ "$IS_MAGISK" -eq 0 ]; then
+  if [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+    HM_MISSING=1
+  fi
 fi
 
 PROP_FILE="$MODDIR/module.prop"
@@ -54,14 +70,6 @@ if [ -f "$PROP_FILE" ]; then
     fi
   fi
 fi
-
-KSUD_BIN=""
-for k in "$(command -v ksud 2>/dev/null)" /data/adb/ksud /data/adb/ksu/bin/ksud; do
-  if [ -n "$k" ] && [ -x "$k" ]; then
-    KSUD_BIN="$k"
-    break
-  fi
-done
 
 ensure_no_umount() {
   pkg="$1"

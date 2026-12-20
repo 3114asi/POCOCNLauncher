@@ -261,7 +261,8 @@ const I18N = {
     "CN HyperOS Launcher (com.miui.home)", "Installed and set as default HOME.", "Installed, but not set as default HOME role.", "Not detected! Check Hybrid-Mount and reboot.",
     "Stock POCO Launcher", "Hidden properly.", "Still visible to system — reboot or check whiteout.",
     "KernelSU umount_modules", "Disabled (umount_modules=false) for com.miui.home.", "umount_modules is enabled — module files may be hidden from launcher.",
-    "Rust/Flutter Runtime", "Active (rust.runtime_active=1).", "Inactive (rust.runtime_active != 1)."],
+    "Rust/Flutter Runtime", "Active (rust.runtime_active=1).", "Inactive (rust.runtime_active != 1).",
+    "Magisk Magic Mount", "Built-in Magisk Magic Mount active (Hybrid-Mount not required)."],
   ru: ["Русский", "Состояние и настройка модуля", "Диагностика модуля", "↻ Обновить",
     "Все проверки пройдены — модуль работает правильно.",
     "Есть замечания по настройке модуля.",
@@ -275,7 +276,8 @@ const I18N = {
     "CN HyperOS Launcher (com.miui.home)", "Установлен и выбран главным экраном (HOME).", "Установлен, но не назначен главным экраном по умолчанию.", "Не найден системой! Проверьте Hybrid-Mount и перезагрузитесь.",
     "Штатный POCO Launcher", "Корректно скрыт.", "Всё ещё виден системе — перезагрузитесь или проверьте скрытие.",
     "KernelSU umount_modules", "Отключено (umount_modules=false) для com.miui.home.", "Включён umount_modules — файлы модуля могут быть скрыты от лаунчера.",
-    "Среда Rust/Flutter", "Активна (rust.runtime_active=1).", "Неактивна (rust.runtime_active != 1)."],
+    "Среда Rust/Flutter", "Активна (rust.runtime_active=1).", "Неактивна (rust.runtime_active != 1).",
+    "Magisk Magic Mount", "Встроенное монтирование Magisk активно (Hybrid-Mount не требуется)."],
   zh: ["简体中文", "模块状态与配置", "模块诊断", "↻ 刷新",
     "所有检查通过 — 模块运行正常。", "部分设置需要注意。", "需要处理：缺少必要组件。",
     "浏览器预览 — 请在 KernelSU / APatch / MMRL 中打开以进行实时检测。",
@@ -379,10 +381,12 @@ async function runDiagnostics() {
     '[ -x "$KSUD" ] || KSUD=/data/adb/ksu/bin/ksud',
     'if [ -x "$KSUD" ]; then',
     '  echo "HAS_KSUD=1"',
+    '  echo "IS_MAGISK=0"',
     '  PROF=$("$KSUD" profile get com.miui.home 2>/dev/null)',
     '  echo "UMOUNT_FALSE=$(printf \'%s\' "$PROF" | grep -q \'"umount_modules":[[:space:]]*false\' && echo 1 || echo 0)"',
     'else',
     '  echo "HAS_KSUD=0"',
+    '  if [ ! -d /data/adb/ap ] && { command -v magisk >/dev/null 2>&1 || [ -d /data/adb/magisk ]; }; then echo "IS_MAGISK=1"; else echo "IS_MAGISK=0"; fi',
     'fi'
   ].join("; ");
 
@@ -424,7 +428,9 @@ function renderDiagnostics() {
   }
   const items = [];
 
-  if (m.HM_EXISTS !== "1" || m.HM_REM === "1") {
+  if (m.IS_MAGISK === "1") {
+    items.push({ st: "ok", name: tr(31), desc: tr(32) });
+  } else if (m.HM_EXISTS !== "1" || m.HM_REM === "1") {
     items.push({ st: "err", name: tr(14), desc: tr(16) });
   } else if (m.HM_DIS === "1") {
     items.push({ st: "warn", name: tr(14), desc: tr(17) });
