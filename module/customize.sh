@@ -55,6 +55,9 @@ msg() {
   a2="$3"
   case "$SYS_LANG:$key" in
     # --- Russian (ru) ---
+    ru:installing) echo "- Установка POCOCNLauncher... Пожалуйста, подождите." ;;
+    ru:hybrid_missing1) echo "! ВНИМАНИЕ: модуль Hybrid-Mount не установлен или отключён!" ;;
+    ru:hybrid_missing2) echo "! Установите Hybrid-Mount для правильной работы модуля." ;;
     ru:mgr) echo "- Менеджер root: $a1" ;;
     ru:dev) echo "- Устройство: $a1, API $a2" ;;
     ru:ver) echo "- Версия модуля: $a1" ;;
@@ -81,6 +84,9 @@ msg() {
     ru:done2) echo "  Отключите или удалите модуль для возврата POCO Launcher." ;;
 
     # --- Simplified Chinese (zh) ---
+    zh:installing) echo "- 正在安装 POCOCNLauncher... 请稍候。" ;;
+    zh:hybrid_missing1) echo "! 警告: 未安装或未启用 Hybrid-Mount 模块！" ;;
+    zh:hybrid_missing2) echo "! 请安装 Hybrid-Mount 以确保模块正常工作。" ;;
     zh:mgr) echo "- Root 管理器: $a1" ;;
     zh:dev) echo "- 设备: $a1, API $a2" ;;
     zh:ver) echo "- 模块版本: $a1" ;;
@@ -107,6 +113,9 @@ msg() {
     zh:done2) echo "  禁用或卸载模块并重启即可恢复 POCO 桌面。" ;;
 
     # --- Traditional Chinese (zh_tw) ---
+    zh_tw:installing) echo "- 正在安裝 POCOCNLauncher... 請稍候。" ;;
+    zh_tw:hybrid_missing1) echo "! 警告: 未安裝或未啟用 Hybrid-Mount 模組！" ;;
+    zh_tw:hybrid_missing2) echo "! 請安裝 Hybrid-Mount 以確保模組正常運作。" ;;
     zh_tw:mgr) echo "- Root 管理器: $a1" ;;
     zh_tw:dev) echo "- 裝置: $a1, API $a2" ;;
     zh_tw:ver) echo "- 模組版本: $a1" ;;
@@ -133,6 +142,9 @@ msg() {
     zh_tw:done2) echo "  停用或移除模組並重啟即可恢復 POCO 桌面。" ;;
 
     # --- Spanish (es) ---
+    es:installing) echo "- Instalando POCOCNLauncher... Por favor, espera." ;;
+    es:hybrid_missing1) echo "! AVISO: ¡El módulo Hybrid-Mount no está instalado o está desactivado!" ;;
+    es:hybrid_missing2) echo "! Instala Hybrid-Mount para que el módulo funcione correctamente." ;;
     es:mgr) echo "- Gestor root: $a1" ;;
     es:dev) echo "- Dispositivo: $a1, API $a2" ;;
     es:ver) echo "- Versión del módulo: $a1" ;;
@@ -159,6 +171,9 @@ msg() {
     es:done2) echo "  Desactiva o elimina el módulo para restaurar POCO Launcher." ;;
 
     # --- Portuguese (pt) ---
+    pt:installing) echo "- Instalando POCOCNLauncher... Aguarde." ;;
+    pt:hybrid_missing1) echo "! AVISO: O módulo Hybrid-Mount não está instalado ou está desativado!" ;;
+    pt:hybrid_missing2) echo "! Instale o Hybrid-Mount para o funcionamento correto do módulo." ;;
     pt:mgr) echo "- Gerenciador root: $a1" ;;
     pt:dev) echo "- Dispositivo: $a1, API $a2" ;;
     pt:ver) echo "- Versão do módulo: $a1" ;;
@@ -185,6 +200,9 @@ msg() {
     pt:done2) echo "  Desative ou remova o módulo para restaurar o POCO Launcher." ;;
 
     # --- Indonesian (id) ---
+    id:installing) echo "- Memasang POCOCNLauncher... Mohon tunggu." ;;
+    id:hybrid_missing1) echo "! PERINGATAN: Modul Hybrid-Mount belum terpasang atau dinonaktifkan!" ;;
+    id:hybrid_missing2) echo "! Pasang Hybrid-Mount agar modul bekerja dengan benar." ;;
     id:mgr) echo "- Manajer root: $a1" ;;
     id:dev) echo "- Perangkat: $a1, API $a2" ;;
     id:ver) echo "- Versi modul: $a1" ;;
@@ -211,6 +229,9 @@ msg() {
     id:done2) echo "  Nonaktifkan atau hapus modul untuk kembali ke POCO Launcher." ;;
 
     # --- Turkish (tr) ---
+    tr:installing) echo "- POCOCNLauncher yükleniyor... Lütfen bekleyin." ;;
+    tr:hybrid_missing1) echo "! UYARI: Hybrid-Mount modülü yüklü değil veya devre dışı!" ;;
+    tr:hybrid_missing2) echo "! Modülün düzgün çalışması için Hybrid-Mount yükleyin." ;;
     tr:mgr) echo "- Root yöneticisi: $a1" ;;
     tr:dev) echo "- Cihaz: $a1, API $a2" ;;
     tr:ver) echo "- Modül sürümü: $a1" ;;
@@ -237,6 +258,9 @@ msg() {
     tr:done2) echo "  POCO Launcher'a dönmek için modülü devre dışı bırakın veya kaldırın." ;;
 
     # --- Hindi (hi) ---
+    hi:installing) echo "- POCOCNLauncher इंस्टॉल हो रहा है... कृपया प्रतीक्षा करें।" ;;
+    hi:hybrid_missing1) echo "! चेतावनी: Hybrid-Mount मॉड्यूल इंस्टॉल नहीं है या अक्षम है!" ;;
+    hi:hybrid_missing2) echo "! मॉड्यूल के सही काम करने के लिए Hybrid-Mount इंस्टॉल करें।" ;;
     hi:mgr) echo "- रूट मैनेजर: $a1" ;;
     hi:dev) echo "- डिवाइस: $a1, API $a2" ;;
     hi:ver) echo "- मॉड्यूल संस्करण: $a1" ;;
@@ -263,6 +287,9 @@ msg() {
     hi:done2) echo "  POCO Launcher वापस लाने के लिए मॉड्यूल हटाएं और रीबूट करें।" ;;
 
     # --- Arabic (ar) ---
+    ar:installing) echo "- جارٍ تثبيت POCOCNLauncher... يرجى الانتظار." ;;
+    ar:hybrid_missing1) echo "! تحذير: وحدة Hybrid-Mount غير مثبتة أو معطلة!" ;;
+    ar:hybrid_missing2) echo "! ثبّت Hybrid-Mount لكي تعمل الوحدة بشكل صحيح." ;;
     ar:mgr) echo "- مدير الروت: $a1" ;;
     ar:dev) echo "- الجهاز: $a1, API $a2" ;;
     ar:ver) echo "- إصدار الوحدة: $a1" ;;
@@ -289,6 +316,9 @@ msg() {
     ar:done2) echo "  عطّل أو احذف الوحدة وأعد التشغيل لاستعادة POCO Launcher." ;;
 
     # --- Vietnamese (vi) ---
+    vi:installing) echo "- Đang cài đặt POCOCNLauncher... Vui lòng đợi." ;;
+    vi:hybrid_missing1) echo "! CẢNH BÁO: Mô-đun Hybrid-Mount chưa được cài đặt hoặc đã tắt!" ;;
+    vi:hybrid_missing2) echo "! Hãy cài Hybrid-Mount để mô-đun hoạt động đúng cách." ;;
     vi:mgr) echo "- Trình quản lý root: $a1" ;;
     vi:dev) echo "- Thiết bị: $a1, API $a2" ;;
     vi:ver) echo "- Phiên bản mô-đun: $a1" ;;
@@ -315,6 +345,9 @@ msg() {
     vi:done2) echo "  Tắt hoặc gỡ mô-đun và khởi động lại để về POCO Launcher." ;;
 
     # --- Thai (th) ---
+    th:installing) echo "- กำลังติดตั้ง POCOCNLauncher... โปรดรอสักครู่" ;;
+    th:hybrid_missing1) echo "! คำเตือน: ยังไม่ได้ติดตั้งหรือปิดใช้งานโมดูล Hybrid-Mount!" ;;
+    th:hybrid_missing2) echo "! โปรดติดตั้ง Hybrid-Mount เพื่อให้โมดูลทำงานได้อย่างถูกต้อง" ;;
     th:mgr) echo "- ตัวจัดการ Root: $a1" ;;
     th:dev) echo "- อุปกรณ์: $a1, API $a2" ;;
     th:ver) echo "- เวอร์ชันโมดูล: $a1" ;;
@@ -341,6 +374,9 @@ msg() {
     th:done2) echo "  ปิดหรือลบโมดูลแล้วรีบูตเพื่อกลับไปใช้ POCO Launcher" ;;
 
     # --- German (de) ---
+    de:installing) echo "- Installiere POCOCNLauncher... Bitte warten." ;;
+    de:hybrid_missing1) echo "! WARNUNG: Hybrid-Mount-Modul ist nicht installiert oder deaktiviert!" ;;
+    de:hybrid_missing2) echo "! Installiere Hybrid-Mount für eine einwandfreie Funktion." ;;
     de:mgr) echo "- Root-Manager: $a1" ;;
     de:dev) echo "- Gerät: $a1, API $a2" ;;
     de:ver) echo "- Modulversion: $a1" ;;
@@ -367,6 +403,9 @@ msg() {
     de:done2) echo "  Modul deaktivieren/entfernen für POCO Launcher." ;;
 
     # --- French (fr) ---
+    fr:installing) echo "- Installation de POCOCNLauncher... Veuillez patienter." ;;
+    fr:hybrid_missing1) echo "! ATTENTION : Le module Hybrid-Mount est absent ou désactivé !" ;;
+    fr:hybrid_missing2) echo "! Installez Hybrid-Mount pour le bon fonctionnement du module." ;;
     fr:mgr) echo "- Gestionnaire root : $a1" ;;
     fr:dev) echo "- Appareil : $a1, API $a2" ;;
     fr:ver) echo "- Version du module : $a1" ;;
@@ -393,6 +432,9 @@ msg() {
     fr:done2) echo "  Désactivez ou supprimez le module pour restaurer POCO Launcher." ;;
 
     # --- Italian (it) ---
+    it:installing) echo "- Installazione di POCOCNLauncher... Attendere." ;;
+    it:hybrid_missing1) echo "! ATTENZIONE: Il modulo Hybrid-Mount non è installato o è disattivato!" ;;
+    it:hybrid_missing2) echo "! Installa Hybrid-Mount per il corretto funzionamento del modulo." ;;
     it:mgr) echo "- Gestore root: $a1" ;;
     it:dev) echo "- Dispositivo: $a1, API $a2" ;;
     it:ver) echo "- Versione modulo: $a1" ;;
@@ -419,6 +461,9 @@ msg() {
     it:done2) echo "  Disattiva o rimuovi il modulo per ripristinare POCO Launcher." ;;
 
     # --- Polish (pl) ---
+    pl:installing) echo "- Instalowanie POCOCNLauncher... Proszę czekać." ;;
+    pl:hybrid_missing1) echo "! UWAGA: Moduł Hybrid-Mount nie jest zainstalowany lub jest wyłączony!" ;;
+    pl:hybrid_missing2) echo "! Zainstaluj Hybrid-Mount, aby moduł działał prawidłowo." ;;
     pl:mgr) echo "- Menedżer root: $a1" ;;
     pl:dev) echo "- Urządzenie: $a1, API $a2" ;;
     pl:ver) echo "- Wersja modułu: $a1" ;;
@@ -445,6 +490,9 @@ msg() {
     pl:done2) echo "  Wyłącz lub usuń moduł, aby przywrócić POCO Launcher." ;;
 
     # --- Ukrainian (uk) ---
+    uk:installing) echo "- Встановлення POCOCNLauncher... Будь ласка, зачекайте." ;;
+    uk:hybrid_missing1) echo "! УВАГА: модуль Hybrid-Mount не встановлено або вимкнено!" ;;
+    uk:hybrid_missing2) echo "! Встановіть Hybrid-Mount для правильної роботи модуля." ;;
     uk:mgr) echo "- Менеджер root: $a1" ;;
     uk:dev) echo "- Пристрій: $a1, API $a2" ;;
     uk:ver) echo "- Версія модуля: $a1" ;;
@@ -471,6 +519,9 @@ msg() {
     uk:done2) echo "  Вимкніть або видаліть модуль для повернення POCO Launcher." ;;
 
     # --- Japanese (ja) ---
+    ja:installing) echo "- POCOCNLauncher をインストール中... お待ちください。" ;;
+    ja:hybrid_missing1) echo "! 警告: Hybrid-Mount モジュールが未インストールまたは無効です！" ;;
+    ja:hybrid_missing2) echo "! 正常に動作させるには Hybrid-Mount をインストールしてください。" ;;
     ja:mgr) echo "- Root マネージャー: $a1" ;;
     ja:dev) echo "- デバイス: $a1, API $a2" ;;
     ja:ver) echo "- モジュール版: $a1" ;;
@@ -497,6 +548,9 @@ msg() {
     ja:done2) echo "  POCO Launcher に戻すにはモジュールを無効化/削除して再起動してください。" ;;
 
     # --- Korean (ko) ---
+    ko:installing) echo "- POCOCNLauncher 설치 중... 잠시 기다려 주세요." ;;
+    ko:hybrid_missing1) echo "! 경고: Hybrid-Mount 모듈이 설치되지 않았거나 비활성화됨!" ;;
+    ko:hybrid_missing2) echo "! 정상 작동을 위해 Hybrid-Mount를 설치하세요." ;;
     ko:mgr) echo "- 루트 관리자: $a1" ;;
     ko:dev) echo "- 기기: $a1, API $a2" ;;
     ko:ver) echo "- 모듈 버전: $a1" ;;
@@ -523,6 +577,9 @@ msg() {
     ko:done2) echo "  POCO Launcher로 복구하려면 모듈을 비활성화하거나 제거하세요." ;;
 
     # --- Persian (fa) ---
+    fa:installing) echo "- در حال نصب POCOCNLauncher... لطفاً صبر کنید." ;;
+    fa:hybrid_missing1) echo "! هشدار: ماژول Hybrid-Mount نصب نیست یا غیرفعال است!" ;;
+    fa:hybrid_missing2) echo "! برای عملکرد صحیح ماژول، Hybrid-Mount را نصب کنید." ;;
     fa:mgr) echo "- مدیر روت: $a1" ;;
     fa:dev) echo "- دستگاه: $a1, API $a2" ;;
     fa:ver) echo "- نسخه ماژول: $a1" ;;
@@ -549,6 +606,9 @@ msg() {
     fa:done2) echo "  برای بازگشت به POCO Launcher ماژول را غیرفعال یا حذف کنید." ;;
 
     # --- English (Default fallback) ---
+    *:installing) echo "- Installing POCOCNLauncher... Please wait." ;;
+    *:hybrid_missing1) echo "! WARNING: Hybrid-Mount module is not installed or disabled!" ;;
+    *:hybrid_missing2) echo "! Install Hybrid-Mount for this module to work properly." ;;
     *:mgr) echo "- Root manager: $a1" ;;
     *:dev) echo "- Device: $a1, API $a2" ;;
     *:ver) echo "- Module version: $a1" ;;
@@ -575,6 +635,8 @@ msg() {
     *:done2) echo "  Disable or remove this module and reboot to restore POCO Launcher." ;;
   esac
 }
+
+ui_print "$(msg installing)"
 
 IS_KSU=0
 MGR_NAME="Magisk"
@@ -703,6 +765,17 @@ pm enable --user 0 "$POCO_PKG" >/dev/null 2>&1 || true
 
 if [ -d "/data/adb/modules/$MY_ID" ] && [ -e /data/adb/modules/hybrid_mount ]; then
   ui_print "$(msg hybrid_warn)"
+fi
+
+HM_DIR=/data/adb/modules/hybrid_mount
+HM_UPD=/data/adb/modules_update/hybrid_mount
+if [ -d "$HM_UPD" ] && [ ! -f "$HM_UPD/remove" ]; then
+  :
+elif [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+  ui_print "!"
+  ui_print "$(msg hybrid_missing1)"
+  ui_print "$(msg hybrid_missing2)"
+  ui_print "!"
 fi
 
 ui_print "$(msg done1)"

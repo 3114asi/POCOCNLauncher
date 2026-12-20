@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-21 — Diagnostics WebUI, Hybrid-Mount Check & Dual Donate
+* **Installer (`customize.sh`) & Boot Service (`service.sh`):**
+  * Added an immediate localized `"Installing POCOCNLauncher... Please wait."` banner at the start of `customize.sh` so installation never looks frozen.
+  * Added explicit **Hybrid-Mount** (`hybrid_mount`) checks during installation, at every boot in `service.sh` (dynamically prepends a `⚠️` warning to `module.prop` description and logs to `logcat` if missing/disabled), and in `action.sh`.
+* **Light-Theme WebUI (`webroot/index.html`):**
+  * Redesigned the main WebUI window in a clean **light theme** with live device diagnostics (Hybrid-Mount, `com.miui.home` & HOME role, hidden `MiLauncherGlobal`, KernelSU `umount_modules=false`, and Rust/Flutter runtime).
+  * Added a **`$`** button in the header opening a **light-theme Donate modal** live-synced with `donate.json`.
+* **Payment Methods (`donate.json` & `DONATE.md`):**
+  * Separated **International Card (Mastercard)** (`5324 1030 0026 8490`) and **Russian Card (МИР)** (`2204 3206 8152 8073`).
+
 ## HOS4_8.01.03.1029 (2026-12-21)
 * **HyperOS 4 Branch (`update.json`):**
   * Official CN HyperOS Launcher `8.01.03.1029` (`RELEASE-8.01.03.1029-261123-12081903-R`, `versionCode: 801031029`).

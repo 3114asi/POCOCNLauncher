@@ -25,6 +25,36 @@ if [ -f "$MODDIR/.rust_runtime" ]; then
   set_prop_safe rust.runtime_active 1
 fi
 
+# Check Hybrid-Mount presence and reflect status in module.prop & log
+HM_DIR=/data/adb/modules/hybrid_mount
+HM_MISSING=0
+if [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+  HM_MISSING=1
+fi
+
+PROP_FILE="$MODDIR/module.prop"
+ORIG_DESC_FILE="$MODDIR/.orig_description"
+if [ -f "$PROP_FILE" ]; then
+  if [ ! -f "$ORIG_DESC_FILE" ]; then
+    sed -n 's/^description=//p' "$PROP_FILE" | head -n 1 > "$ORIG_DESC_FILE"
+  fi
+  ORIG_DESC=$(cat "$ORIG_DESC_FILE" 2>/dev/null)
+  if [ "$HM_MISSING" -eq 1 ]; then
+    touch "$MODDIR/.hybrid_mount_missing" 2>/dev/null || true
+    log -t POCOCNLauncher "WARNING: Hybrid-Mount is not installed or disabled. Install Hybrid-Mount for proper operation."
+    if [ -n "$ORIG_DESC" ] && ! grep -q '^description=⚠️' "$PROP_FILE"; then
+      WARN_PREFIX="⚠️ [Hybrid-Mount не установлен! Установите Hybrid-Mount для правильной работы модуля / Hybrid-Mount is not installed — required for proper operation] "
+      NEW_DESC="$WARN_PREFIX$ORIG_DESC"
+      awk -v d="$NEW_DESC" 'BEGIN{done=0} /^description=/{if(!done){print "description=" d; done=1; next}} {print}' "$PROP_FILE" > "$PROP_FILE.tmp" && mv "$PROP_FILE.tmp" "$PROP_FILE"
+    fi
+  else
+    rm -f "$MODDIR/.hybrid_mount_missing" 2>/dev/null || true
+    if [ -n "$ORIG_DESC" ] && grep -q '^description=⚠️' "$PROP_FILE"; then
+      awk -v d="$ORIG_DESC" 'BEGIN{done=0} /^description=/{if(!done){print "description=" d; done=1; next}} {print}' "$PROP_FILE" > "$PROP_FILE.tmp" && mv "$PROP_FILE.tmp" "$PROP_FILE"
+    fi
+  fi
+fi
+
 KSUD_BIN=""
 for k in "$(command -v ksud 2>/dev/null)" /data/adb/ksud /data/adb/ksu/bin/ksud; do
   if [ -n "$k" ] && [ -x "$k" ]; then

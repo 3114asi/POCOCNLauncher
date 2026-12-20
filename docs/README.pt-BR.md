@@ -28,5 +28,6 @@ Baixe `HOS4_8.01.03.1029` (HyperOS 4) ou `HOS3_7.50.06.2593` (HyperOS 3) em Rele
 
 Cada versão exige dezenas de horas de trabalho e testes, 100% grátis e sem anúncios. Mesmo um pequeno valor acelera nossas próximas atualizações.
 
-* 💳 **Card:** `5324 1030 0026 8490`
+* 💳 **International Card (Mastercard):** `5324 1030 0026 8490`
+* 💳 **Russia (МИР):** `2204 3206 8152 8073`
 * 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)

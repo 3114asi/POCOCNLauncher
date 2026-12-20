@@ -94,8 +94,9 @@ Behind every release are dozens of hours of work: extracting official CN HyperOS
 
 > 💭 *Even a small contribution isn't just a transfer — it's a signal that smooth flagship animations bring joy to your screen every day, and the best motivation to ship new HyperOS updates faster.*
 
-* 💳 **Bank Card:** `5324 1030 0026 8490`
-* 📱 **Inside the Module:** Tap the **WebUI / Action** button on the module card (right before the Update button) to open the interactive payment page and copy details in one tap!
+* 💳 **International Card (Mastercard):** `5324 1030 0026 8490` *(outside Russia)*
+* 💳 **Russian Card (МИР):** `2204 3206 8152 8073` *(Russia)*
+* 📱 **Inside the Module:** Tap the **WebUI** button on the module card (right before the Update button) to open the **light-theme diagnostics window** (checks Hybrid-Mount, `com.miui.home`, HOME role, `umount_modules`, and Rust runtime) and tap the **`$`** button for payment details!
 * 📄 **Full Details:** [DONATE.md](DONATE.md) (payment methods are synced via [`donate.json`](donate.json)).
 
 ---

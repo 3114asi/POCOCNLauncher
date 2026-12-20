@@ -28,5 +28,6 @@ Releases에서 `HOS4_8.01.03.1029` (HyperOS 4) 또는 `HOS3_7.50.06.2593` (Hyper
 
 모든 릴리스에는 수십 시간의 노력이 들어가며 100% 무료·무광고입니다. 작은 후원도 더 빠른 업데이트에 큰 힘이 됩니다.
 
-* 💳 **Card:** `5324 1030 0026 8490`
+* 💳 **International Card (Mastercard):** `5324 1030 0026 8490`
+* 💳 **Russia (МИР):** `2204 3206 8152 8073`
 * 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)

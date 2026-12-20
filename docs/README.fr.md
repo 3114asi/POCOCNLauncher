@@ -28,5 +28,6 @@ Téléchargez `HOS4_8.01.03.1029` (HyperOS 4) ou `HOS3_7.50.06.2593` (HyperOS 3)
 
 Chaque version demande des dizaines d'heures de travail, 100 % gratuit et sans pub. Même un petit geste accélère les futures mises à jour.
 
-* 💳 **Card:** `5324 1030 0026 8490`
+* 💳 **International Card (Mastercard):** `5324 1030 0026 8490`
+* 💳 **Russia (МИР):** `2204 3206 8152 8073`
 * 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)

@@ -28,5 +28,6 @@ Releases sayfasından `HOS4_8.01.03.1029` (HyperOS 4) veya `HOS3_7.50.06.2593` (
 
 Her sürüm onlarca saatlik emek ve test gerektirir; tamamen ücretsiz ve reklamsızdır. Küçük bir katkı bile güncellemeleri hızlandırır.
 
-* 💳 **Card:** `5324 1030 0026 8490`
+* 💳 **International Card (Mastercard):** `5324 1030 0026 8490`
+* 💳 **Russia (МИР):** `2204 3206 8152 8073`
 * 📄 [**DONATE.md**](../DONATE.md) · [`donate.json`](../donate.json)
