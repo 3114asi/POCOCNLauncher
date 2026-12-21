@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Full 20-Language Documentation & Auto-Updater Sync
+* **Localized Documentation (`docs/README.*.md`):**
+  * Translated all 19 localized README files (`ru`, `uk`, `pl`, `de`, `fr`, `es`, `pt-BR`, `it`, `tr`, `id`, `zh-CN`, `zh-TW`, `ja`, `ko`, `vi`, `th`, `hi`, `ar`, `fa`) to full parity with `README.md` (all comparison tables, installation steps, Hybrid-Mount notes, Multilingual Installer, Support section, 3 FAQ items, SEO tags, and `HOS4_8.01.03.1383` release tag).
+* **Auto-Updater (`tools/auto_update_launcher.py`):**
+  * Updated the release script to propagate new `HOS4_*` version tags across all `docs/README.*.md` files in addition to `README.md`.
+
 ## HOS4_8.01.03.1383 (2026-12-21)
 * **HyperOS 4 Branch (`update.json`):**
   * Updated CN HyperOS Launcher to `8.01.03.1383` (`RELEASE-8.01.03.1383-261207-12101349-R`, `versionCode: 801031383`).

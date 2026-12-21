@@ -55,7 +55,7 @@ HyperOS 3 và HyperOS 4 sử dụng kiến trúc launcher hoàn toàn khác nhau
 
 | Nhánh | Định dạng phiên bản | Bản phát hành hiện tại | Kiến trúc | Hệ thống mục tiêu |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter** (tích hợp sẵn `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (tích hợp sẵn `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Bản ổn định cuối cùng của HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Tự động cập nhật thông minh theo nhánh:**
@@ -68,7 +68,7 @@ HyperOS 3 và HyperOS 4 sử dụng kiến trúc launcher hoàn toàn khác nhau
 
 ### 1. Tải đúng file ZIP cho ROM của bạn
 👉 Truy cập [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) và tải về:
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — dành cho **HyperOS 4**
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — dành cho **HyperOS 4**
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — dành cho **HyperOS 3**
 
 ### 2. Flash trong Trình quản lý Root của bạn

@@ -55,7 +55,7 @@ HyperOS 3 i HyperOS 4 korzystają z zupełnie innych architektur launchera, dlat
 
 | Gałąź | Format wersji | Obecne wydanie | Architektura | System docelowy |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<wersja_launchera>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter** (wbudowane `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<wersja_launchera>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (wbudowane `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<wersja_launchera>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (finalna stabilna kompilacja HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Inteligentne automatyczne aktualizacje gałęzi:**
@@ -68,7 +68,7 @@ HyperOS 3 i HyperOS 4 korzystają z zupełnie innych architektur launchera, dlat
 
 ### 1. Pobierz odpowiedni plik ZIP dla swojego ROM-u
 👉 Przejdź do [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) i pobierz:
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — dla **HyperOS 4**
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — dla **HyperOS 4**
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — dla **HyperOS 3**
 
 ### 2. Wgraj moduł w swoim menedżerze Root

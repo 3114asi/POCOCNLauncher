@@ -55,7 +55,7 @@ HyperOS 3 और HyperOS 4 पूरी तरह से अलग लॉन्�
 
 | ब्रांच | वर्ज़न फ़ॉर्मैट | वर्तमान रिलीज़ | आर्किटेक्चर | लक्षित सिस्टम |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter** (`.rust_runtime` बंडल्ड) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` बंडल्ड) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (अंतिम स्थिर HOS3 बिल्ड) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **स्मार्ट ब्रांच ऑटो-अपडेट:**
@@ -68,7 +68,7 @@ HyperOS 3 और HyperOS 4 पूरी तरह से अलग लॉन्�
 
 ### 1. अपने ROM के लिए सही ZIP डाउनलोड करें
 👉 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) पर जाएँ और डाउनलोड करें:
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — **HyperOS 4** के लिए
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — **HyperOS 4** के लिए
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — **HyperOS 3** के लिए
 
 ### 2. अपने रूट मैनेजर में फ्लैश करें

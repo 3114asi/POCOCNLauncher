@@ -55,7 +55,7 @@ HyperOS 3 と HyperOS 4 ではランチャーのアーキテクチャが完全�
 
 | ブランチ | バージョン形式 | 最新リリース | アーキテクチャ | 対象システム |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter**（`.rust_runtime` 同梱） | Android 17 / HyperOS 4 Global、EEA、RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（`.rust_runtime` 同梱） | Android 17 / HyperOS 4 Global、EEA、RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX**（HOS3 最終安定ビルド） | Android 15–16 / HyperOS 3 Global、EEA、RU |
 
 > 🔄 **スマートブランチ自動更新：**
@@ -68,7 +68,7 @@ HyperOS 3 と HyperOS 4 ではランチャーのアーキテクチャが完全�
 
 ### 1. お使いの ROM に合った ZIP をダウンロード
 👉 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) にアクセスしてダウンロードしてください：
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — **HyperOS 4** 用
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — **HyperOS 4** 用
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — **HyperOS 3** 用
 
 ### 2. Root マネージャーでフラッシュ

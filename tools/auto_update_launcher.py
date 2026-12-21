@@ -135,11 +135,12 @@ def update_repo_files(old_ver: str, new_ver: str, new_code: int, full_ver: str) 
     uj["zipUrl"] = f"https://github.com/3114asi/POCOCNLauncher/releases/download/{new_tag}/POCOCNLauncher-{new_tag}.zip"
     UPDATE_JSON.write_text(json.dumps(uj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # 3. README.md
-    if README_MD.is_file():
-        rm = README_MD.read_text(encoding="utf-8")
-        rm = rm.replace(f"HOS4_{old_ver}", new_tag)
-        README_MD.write_text(rm, encoding="utf-8")
+    # 3. README.md & docs/README.*.md
+    for md_path in [README_MD, *sorted((ROOT / "docs").glob("README.*.md"))]:
+        if md_path.is_file():
+            rm = md_path.read_text(encoding="utf-8")
+            rm = rm.replace(f"HOS4_{old_ver}", new_tag)
+            md_path.write_text(rm, encoding="utf-8")
 
     # 4. CHANGELOG.md
     today = datetime.now().strftime("%Y-%m-%d")
@@ -217,7 +218,7 @@ def main() -> None:
 
     if args.publish:
         subprocess.run(
-            ["git", "add", "update.json", "tools/repack_release.py", "CHANGELOG.md", "README.md"],
+            ["git", "add", "update.json", "tools/repack_release.py", "CHANGELOG.md", "README.md", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "docs").glob("README.*.md"))],
             cwd=ROOT,
             check=True,
         )

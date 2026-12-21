@@ -55,7 +55,7 @@ HyperOS 3 與 HyperOS 4 使用完全不同的桌面架構，因此 **POCOCNLaunc
 
 | 分支 | 版本格式 | 目前版本 | 架構 | 目標系統 |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter**（內建 `.rust_runtime`） | Android 17 / HyperOS 4 Global、EEA、RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（內建 `.rust_runtime`） | Android 17 / HyperOS 4 Global、EEA、RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX**（HOS3 最終穩定版） | Android 15–16 / HyperOS 3 Global、EEA、RU |
 
 > 🔄 **智慧分支自動更新：**
@@ -68,7 +68,7 @@ HyperOS 3 與 HyperOS 4 使用完全不同的桌面架構，因此 **POCOCNLaunc
 
 ### 1. 下載適合您 ROM 的 ZIP 壓縮檔
 👉 前往 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) 下載：
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — 適用於 **HyperOS 4**
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — 適用於 **HyperOS 4**
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — 適用於 **HyperOS 3**
 
 ### 2. 在您的 Root 管理器中刷入

@@ -55,7 +55,7 @@ HyperOS 3 dan HyperOS 4 menggunakan arsitektur launcher yang sama sekali berbeda
 
 | Cabang | Format Versi | Rilis Saat Ini | Arsitektur | Sistem Target |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1036`** | **Rust / Flutter** (`.rust_runtime` disertakan) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` disertakan) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Build stabil final HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Pembaruan Otomatis Cabang Cerdas:**
@@ -68,7 +68,7 @@ HyperOS 3 dan HyperOS 4 menggunakan arsitektur launcher yang sama sekali berbeda
 
 ### 1. Unduh ZIP yang tepat untuk ROM Anda
 👉 Buka [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) dan unduh:
-* `POCOCNLauncher-HOS4_8.01.03.1036.zip` — untuk **HyperOS 4**
+* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — untuk **HyperOS 4**
 * `POCOCNLauncher-HOS3_7.50.06.2593.zip` — untuk **HyperOS 3**
 
 ### 2. Flash di Manajer Root Anda
