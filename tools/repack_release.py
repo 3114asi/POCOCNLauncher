@@ -49,12 +49,12 @@ PRESETS = {
         "default_source": "/home/ediskrad/Документы/Программирование/HOSF7/userspace/modules/hosf7-mi-launcher-v1.3-7.50.06.2593.zip",
     },
     "hos4": {
-        "version": "HOS4_8.01.03.1036",
-        "version_code": "801031036",
+        "version": "HOS4_8.01.03.1383",
+        "version_code": "801031383",
         "update_json": f"{REPO_RAW_BASE}/update.json",
         "description": (
             "Universal Magisk/KernelSU/APatch module replacing POCO Launcher with "
-            "official HyperOS 4 CN Mi Launcher (com.miui.home 8.01.03.1036, uses system Rust/Flutter runtime), "
+            "official HyperOS 4 CN Mi Launcher (com.miui.home 8.01.03.1383, uses system Rust/Flutter runtime), "
             "CN icons/theme, Recents/gestures & privapp permissions. Disable/remove to restore POCO Launcher."
         ),
         "default_source": "/home/ediskrad/Документы/Программирование/HOSF7/userspace/modules/hosf7-mi-launcher-v1.5-8.01.03.1029.zip",
