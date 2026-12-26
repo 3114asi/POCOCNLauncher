@@ -55,8 +55,8 @@
 
 | الفرع | صيغة الإصدار | الإصدار الحالي | البنية | النظام المستهدف |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (بيئة النظام) | Android 17 / HyperOS 4 Global, EEA, RU |
-| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (آخر بناء مستقر لـ HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter** (بيئة النظام) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX** (آخر بناء مستقر لـ HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **تحديثات تلقائية ذكية حسب الفرع:**
 > * تثبيت **`HOS4_*`** يضبط ملف `update.json` — الضغط على **Update** في KernelSU / Magisk / APatch سيجلب فقط إصدارات **HyperOS 4** الأحدث.
@@ -68,8 +68,8 @@
 
 ### 1. نزّل ملف ZIP المناسب لرومك
 👉 انتقل إلى [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) ونزّل:
-* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — لنظام **HyperOS 4**
-* `POCOCNLauncher-HOS3_7.50.06.2593.zip` — لنظام **HyperOS 3**
+* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — لنظام **HyperOS 4**
+* `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — لنظام **HyperOS 3**
 
 ### 2. قم بالتفليش عبر مدير الروت الخاص بك
 * **Magisk / APatch:** افتح المدير ← **Modules** ← **Install from storage** ← اختر ملف ZIP ← **Reboot**.

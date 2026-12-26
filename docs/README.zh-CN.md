@@ -55,8 +55,8 @@ HyperOS 3 和 HyperOS 4 使用完全不同的桌面架构，因此 **POCOCNLaunc
 
 | 分支 | 版本格式 | 当前版本 | 架构 | 目标系统 |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（系统运行时） | Android 17 / HyperOS 4 Global、EEA、RU |
-| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX**（HOS3 最终稳定版） | Android 15–16 / HyperOS 3 Global、EEA、RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter**（系统运行时） | Android 17 / HyperOS 4 Global、EEA、RU |
+| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX**（HOS3 最终稳定版） | Android 15–16 / HyperOS 3 Global、EEA、RU |
 
 > 🔄 **智能分支自动更新：**
 > * 安装 **`HOS4_*`** 会配置 `update.json` — 在 KernelSU / Magisk / APatch 中点击 **更新** 时，只会获取更新的 **HyperOS 4** 版本。
@@ -68,8 +68,8 @@ HyperOS 3 和 HyperOS 4 使用完全不同的桌面架构，因此 **POCOCNLaunc
 
 ### 1. 下载适合您 ROM 的 ZIP 压缩包
 👉 前往 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) 下载：
-* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — 适用于 **HyperOS 4**
-* `POCOCNLauncher-HOS3_7.50.06.2593.zip` — 适用于 **HyperOS 3**
+* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — 适用于 **HyperOS 4**
+* `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — 适用于 **HyperOS 3**
 
 ### 2. 在您的 Root 管理器中刷入
 * **Magisk / APatch：** 打开管理器 → **模块** → **从本地安装** → 选择 ZIP 文件 → **重启**。

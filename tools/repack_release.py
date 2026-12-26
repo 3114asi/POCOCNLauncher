@@ -38,8 +38,8 @@ EXCLUDE_PATHS = {
 
 PRESETS = {
     "hos3": {
-        "version": "HOS3_7.50.06.2593",
-        "version_code": "750062593",
+        "version": "HOS3_7.50.06.2593-r2",
+        "version_code": "750062594",
         "update_json": f"{REPO_RAW_BASE}/update-hos3.json",
         "description": (
             "Universal Magisk/KernelSU/APatch module replacing POCO Launcher with "
@@ -49,8 +49,8 @@ PRESETS = {
         "default_source": "/home/ediskrad/Документы/Программирование/HOSF7/userspace/modules/hosf7-mi-launcher-v1.3-7.50.06.2593.zip",
     },
     "hos4": {
-        "version": "HOS4_8.01.03.1383",
-        "version_code": "801031383",
+        "version": "HOS4_8.01.03.1383-r2",
+        "version_code": "801031384",
         "update_json": f"{REPO_RAW_BASE}/update.json",
         "description": (
             "Universal Magisk/KernelSU/APatch module replacing POCO Launcher with "

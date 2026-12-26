@@ -55,8 +55,8 @@ HyperOS 3 و HyperOS 4 از معماری‌های کاملاً متفاوتی ب
 
 | شاخه | فرمت نسخه | انتشار فعلی | معماری | سیستم هدف |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (ران‌تایم سیستم) | Android 17 / HyperOS 4 Global, EEA, RU |
-| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (آخرین بیلد پایدار HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter** (ران‌تایم سیستم) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX** (آخرین بیلد پایدار HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **به‌روزرسانی خودکار هوشمند بر اساس شاخه:**
 > * نصب **`HOS4_*`** فایل `update.json` را تنظیم می‌کند — زدن دکمه **Update** در KernelSU / Magisk / APatch فقط نسخه‌های جدیدتر **HyperOS 4** را دریافت خواهد کرد.
@@ -68,8 +68,8 @@ HyperOS 3 و HyperOS 4 از معماری‌های کاملاً متفاوتی ب
 
 ### ۱. فایل ZIP مناسب رام خود را دانلود کنید
 👉 به [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) بروید و دانلود کنید:
-* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — برای **HyperOS 4**
-* `POCOCNLauncher-HOS3_7.50.06.2593.zip` — برای **HyperOS 3**
+* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — برای **HyperOS 4**
+* `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — برای **HyperOS 3**
 
 ### ۲. در مدیر روت خود فلش کنید
 * **Magisk / APatch:** برنامه مدیریت را باز کنید ← **Modules** ← **Install from storage** ← فایل ZIP را انتخاب کنید ← **Reboot**.

@@ -55,8 +55,8 @@ HyperOS 3 dan HyperOS 4 menggunakan arsitektur launcher yang sama sekali berbeda
 
 | Cabang | Format Versi | Rilis Saat Ini | Arsitektur | Sistem Target |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (runtime sistem) | Android 17 / HyperOS 4 Global, EEA, RU |
-| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Build stabil final HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter** (runtime sistem) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX** (Build stabil final HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Pembaruan Otomatis Cabang Cerdas:**
 > * Memasang **`HOS4_*`** mengonfigurasi `update.json` — menekan **Perbarui** di KernelSU / Magisk / APatch hanya akan mengambil rilis **HyperOS 4** yang lebih baru.
@@ -68,8 +68,8 @@ HyperOS 3 dan HyperOS 4 menggunakan arsitektur launcher yang sama sekali berbeda
 
 ### 1. Unduh ZIP yang tepat untuk ROM Anda
 👉 Buka [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) dan unduh:
-* `POCOCNLauncher-HOS4_8.01.03.1383.zip` — untuk **HyperOS 4**
-* `POCOCNLauncher-HOS3_7.50.06.2593.zip` — untuk **HyperOS 3**
+* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — untuk **HyperOS 4**
+* `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — untuk **HyperOS 3**
 
 ### 2. Flash di Manajer Root Anda
 * **Magisk / APatch:** Buka Manajer → **Modul** → **Pasang dari penyimpanan** → pilih ZIP → **Mulai ulang**.

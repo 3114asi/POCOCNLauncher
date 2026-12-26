@@ -1,5 +1,13 @@
 # Changelog
 
+## HOS4_8.01.03.1383-r2 & HOS3_7.50.06.2593-r2 (2026-12-27)
+* **Module Maintenance Release (`versionCode`: HOS4 `801031384`, HOS3 `750062594`):**
+  * Triggers OTA updates in KernelSU / KernelSU-Next / Magisk / APatch for all existing users while keeping the proven CN Launcher APKs (`8.01.03.1383` for HyperOS 4, `7.50.06.2593` for HyperOS 3).
+  * Ships the **8-hour `ThemeReceiver-drm` unlock reload spinner fix** (`cleanup_theme_drm_trap` in `customize.sh`, `service.sh`, and `action.sh`).
+  * Ships **20-language WebUI diagnostics**, including the **Theme DRM Guard** check and the native system Rust/Flutter runtime check on HyperOS 4.
+  * Ships **universal metamodule detection** (`metamodule=1`, `meta-overlayfs`, `magic_mount_rs`, `mountify`, `NoMount` warning) and **4-state `umount_modules` check** (Issue #1).
+  * Keeps `versionCode` only `+1` above the launcher APK code so future `mobileosupdates.com` auto-updates continue seamlessly.
+
 ## 2026-12-26 — Universal Metamodule Detection & Refined `umount_modules` Diagnostics (Issue #1)
 * **Universal Metamodule Detection (`module/service.sh`, `module/action.sh`, `module/customize.sh`, `module/webroot/index.html`):**
   * Replaced the hardcoded `/data/adb/modules/hybrid_mount` check with detection of any active metamodule (`metamodule=1` in `module.prop`, plus known IDs such as `hybrid_mount`, `meta-overlayfs`, `meta_overlayfs`, `magic_mount_rs`, `mountify`, `nomount`, `NoMount`).
