@@ -531,11 +531,31 @@ function ksuExec(cmd) {
 async function runDiagnostics() {
   const script = [
     'MOD=/data/adb/modules/poco_cn_launcher',
-    'HM=/data/adb/modules/hybrid_mount',
+    'META_ID=""',
+    'META_NAME=""',
+    'META_STATE="missing"',
+    'for d in /data/adb/modules/*; do',
+    '  [ -d "$d" ] || continue',
+    '  id=${d##*/}',
+    '  is_meta=0',
+    '  case "$id" in',
+    '    hybrid_mount|meta-overlayfs|meta_overlayfs|magic_mount_rs|mountify|nomount|NoMount) is_meta=1 ;;',
+    '  esac',
+    '  if [ "$is_meta" -eq 0 ] && [ -f "$d/module.prop" ] && grep -q "^metamodule=1$" "$d/module.prop" 2>/dev/null; then is_meta=1; fi',
+    '  [ "$is_meta" -eq 1 ] || continue',
+    '  [ -f "$d/remove" ] && continue',
+    '  name=$(sed -n "s/^name=//p" "$d/module.prop" 2>/dev/null | head -n1)',
+    '  [ -n "$name" ] || name="$id"',
+    '  if [ -f "$d/disable" ]; then',
+    '    if [ "$META_STATE" = "missing" ]; then META_ID="$id"; META_NAME="$name"; META_STATE="disabled"; fi',
+    '    continue',
+    '  fi',
+    '  META_ID="$id"; META_NAME="$name"; META_STATE="ok"; break',
+    'done',
     'echo "MOD_VER=$(sed -n \'s/^version=//p\' "$MOD/module.prop" 2>/dev/null | head -n1)"',
-    'echo "HM_EXISTS=$([ -d "$HM" ] && echo 1 || echo 0)"',
-    'echo "HM_DIS=$([ -f "$HM/disable" ] && echo 1 || echo 0)"',
-    'echo "HM_REM=$([ -f "$HM/remove" ] && echo 1 || echo 0)"',
+    'echo "META_ID=$META_ID"',
+    'echo "META_NAME=$META_NAME"',
+    'echo "META_STATE=$META_STATE"',
     'echo "HOME_PATH=$(pm path com.miui.home 2>/dev/null | head -n1)"',
     'echo "POCO_PATH=$(pm path com.mi.android.globallauncher 2>/dev/null | head -n1)"',
     'echo "HOME_ROLE=$(cmd role get-role-holders --user 0 android.app.role.HOME 2>/dev/null | head -n1)"',
@@ -551,7 +571,15 @@ async function runDiagnostics() {
     '  echo "HAS_KSUD=1"',
     '  echo "IS_MAGISK=0"',
     '  PROF=$("$KSUD" profile get com.miui.home 2>/dev/null)',
-    '  echo "UMOUNT_FALSE=$(printf \'%s\' "$PROF" | grep -q \'"umount_modules":[[:space:]]*false\' && echo 1 || echo 0)"',
+    '  if printf \'%s\' "$PROF" | grep -q \'"umount_modules":[[:space:]]*false\'; then',
+    '    echo "UMOUNT_STATE=off"',
+    '  elif printf \'%s\' "$PROF" | grep -q \'"umount_modules":[[:space:]]*true\'; then',
+    '    echo "UMOUNT_STATE=on"',
+    '  elif printf \'%s\' "$PROF" | grep -q \'"use_default":[[:space:]]*true\'; then',
+    '    echo "UMOUNT_STATE=default"',
+    '  else',
+    '    echo "UMOUNT_STATE=unknown"',
+    '  fi',
     'else',
     '  echo "HAS_KSUD=0"',
     '  if [ ! -d /data/adb/ap ] && { command -v magisk >/dev/null 2>&1 || [ -d /data/adb/magisk ]; }; then echo "IS_MAGISK=1"; else echo "IS_MAGISK=0"; fi',
@@ -598,12 +626,24 @@ function renderDiagnostics() {
 
   if (m.IS_MAGISK === "1") {
     items.push({ st: "ok", name: tr(31), desc: tr(32) });
-  } else if (m.HM_EXISTS !== "1" || m.HM_REM === "1") {
+  } else if (m.META_STATE === "missing" || (!m.META_STATE && (m.HM_EXISTS !== "1" || m.HM_REM === "1"))) {
     items.push({ st: "err", name: tr(14), desc: tr(16) });
-  } else if (m.HM_DIS === "1") {
-    items.push({ st: "warn", name: tr(14), desc: tr(17) });
+  } else if (m.META_STATE === "disabled") {
+    const label = m.META_NAME ? `${m.META_NAME}` : tr(14);
+    items.push({ st: "warn", name: label, desc: tr(17) });
   } else {
-    items.push({ st: "ok", name: tr(14), desc: tr(15) });
+    const metaId = (m.META_ID || "").toLowerCase();
+    const label = m.META_NAME ? `${m.META_NAME}` : tr(14);
+    if (metaId.indexOf("nomount") !== -1) {
+      items.push({
+        st: "warn",
+        name: label,
+        desc: "NoMount detected — it may not support c 0 0 whiteout hiding for stock POCO Launcher. Use Hybrid-Mount or meta-overlayfs if MiLauncherGlobal remains visible."
+      });
+    } else {
+      const desc = m.META_NAME ? `${tr(15)} (${m.META_ID || m.META_NAME})` : tr(15);
+      items.push({ st: "ok", name: label, desc });
+    }
   }
 
   if (!m.HOME_PATH) {
@@ -621,10 +661,14 @@ function renderDiagnostics() {
   }
 
   if (m.HAS_KSUD === "1") {
-    if (m.UMOUNT_FALSE === "1") {
+    if (m.UMOUNT_STATE === "off") {
       items.push({ st: "ok", name: tr(25), desc: tr(26) });
-    } else {
+    } else if (m.UMOUNT_STATE === "on") {
       items.push({ st: "warn", name: tr(25), desc: tr(27) });
+    } else if (m.UMOUNT_STATE === "default") {
+      items.push({ st: "ok", name: tr(25), desc: "Using manager default (check global umount_modules setting in your KSU/BakaSU manager)." });
+    } else {
+      items.push({ st: "info", name: tr(25), desc: "Unable to verify per-app profile (ksud returned empty or com.miui.home is not mounted yet)." });
     }
   }
 

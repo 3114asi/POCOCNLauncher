@@ -800,11 +800,26 @@ if [ "$IS_MAGISK" -eq 0 ]; then
     ui_print "$(msg hybrid_warn)"
   fi
 
-  HM_DIR=/data/adb/modules/hybrid_mount
-  HM_UPD=/data/adb/modules_update/hybrid_mount
-  if [ -d "$HM_UPD" ] && [ ! -f "$HM_UPD/remove" ]; then
-    :
-  elif [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+  META_OK=0
+  for base in /data/adb/modules_update /data/adb/modules; do
+    for d in "$base"/*; do
+      [ -d "$d" ] || continue
+      [ -f "$d/remove" ] || [ -f "$d/disable" ] && continue
+      id=${d##*/}
+      is_meta=0
+      case "$id" in
+        hybrid_mount|meta-overlayfs|meta_overlayfs|magic_mount_rs|mountify|nomount|NoMount) is_meta=1 ;;
+      esac
+      if [ "$is_meta" -eq 0 ] && [ -f "$d/module.prop" ] && grep -q '^metamodule=1$' "$d/module.prop" 2>/dev/null; then
+        is_meta=1
+      fi
+      if [ "$is_meta" -eq 1 ]; then
+        META_OK=1
+        break 2
+      fi
+    done
+  done
+  if [ "$META_OK" -eq 0 ]; then
     ui_print "!"
     ui_print "$(msg hybrid_missing1)"
     ui_print "$(msg hybrid_missing2)"

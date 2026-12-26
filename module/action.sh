@@ -12,11 +12,49 @@ if [ ! -x /data/adb/ksud ] && [ ! -x /data/adb/ksu/bin/ksud ] && [ ! -d /data/ad
   IS_MAGISK=1
 fi
 
-HM_DIR=/data/adb/modules/hybrid_mount
-if [ "$IS_MAGISK" -eq 0 ] && { [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; }; then
-  echo "[!] WARNING: Hybrid-Mount is NOT installed or is disabled!"
-  echo "[!] Install Hybrid-Mount for proper POCOCNLauncher operation."
-  echo ""
+if [ "$IS_MAGISK" -eq 0 ]; then
+  META_ID=""
+  META_NAME=""
+  META_STATE="missing"
+  for d in /data/adb/modules/*; do
+    [ -d "$d" ] || continue
+    id=${d##*/}
+    is_meta=0
+    case "$id" in
+      hybrid_mount|meta-overlayfs|meta_overlayfs|magic_mount_rs|mountify|nomount|NoMount) is_meta=1 ;;
+    esac
+    if [ "$is_meta" -eq 0 ] && [ -f "$d/module.prop" ] && grep -q '^metamodule=1$' "$d/module.prop" 2>/dev/null; then
+      is_meta=1
+    fi
+    [ "$is_meta" -eq 1 ] || continue
+    [ -f "$d/remove" ] && continue
+    name=$(sed -n 's/^name=//p' "$d/module.prop" 2>/dev/null | head -n 1)
+    [ -n "$name" ] || name="$id"
+    if [ -f "$d/disable" ]; then
+      if [ "$META_STATE" = "missing" ]; then
+        META_ID="$id"; META_NAME="$name"; META_STATE="disabled"
+      fi
+      continue
+    fi
+    META_ID="$id"; META_NAME="$name"; META_STATE="ok"
+    break
+  done
+  if [ "$META_STATE" = "ok" ]; then
+    case "$META_ID" in
+      *nomount*|*NoMount*)
+        echo "[!] WARNING: $META_NAME ($META_ID) detected — it may not support c 0 0 whiteout hiding."
+        echo "[!] Use Hybrid-Mount or meta-overlayfs if stock POCO Launcher stays visible."
+        ;;
+      *)
+        echo "[OK] Metamodule active: $META_NAME ($META_ID)"
+        ;;
+    esac
+    echo ""
+  else
+    echo "[!] WARNING: No active metamodule (Hybrid-Mount / meta-overlayfs) found!"
+    echo "[!] Install Hybrid-Mount or meta-overlayfs for proper POCOCNLauncher operation."
+    echo ""
+  fi
 fi
 
 if [ -d /data/adb/modules/poco_cn_launcher/system/product/media/theme ]; then

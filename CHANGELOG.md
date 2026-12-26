@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-26 — Universal Metamodule Detection & Refined `umount_modules` Diagnostics (Issue #1)
+* **Universal Metamodule Detection (`module/service.sh`, `module/action.sh`, `module/customize.sh`, `module/webroot/index.html`):**
+  * Replaced the hardcoded `/data/adb/modules/hybrid_mount` check with detection of any active metamodule (`metamodule=1` in `module.prop`, plus known IDs such as `hybrid_mount`, `meta-overlayfs`, `meta_overlayfs`, `magic_mount_rs`, `mountify`, `nomount`, `NoMount`).
+  * `customize.sh` now checks both `/data/adb/modules_update/*` and `/data/adb/modules/*`, keeping the `sync; sync` reboot notice strictly for `hybrid_mount`.
+  * Added an explicit warning when **NoMount** is detected, explaining that it may not process `mknod c 0 0` whiteouts to hide stock `MiLauncherGlobal`.
+* **Refined `umount_modules` Check (`module/webroot/index.html`):**
+  * Expanded the check from a binary `"umount_modules": false` grep to 4 explicit states (`off` / `on` / `default` / `unknown`) so BakaSU/KernelSU setups using `"use_default": true` (global setting) or returning empty/non-standard `ksud` output no longer trigger false-positive warnings.
+* **Requirements Clarified (`README.md`):**
+  * Noted that KernelSU-based setups require **persistent root** (temp root like GhostLock runs after `PackageManagerService` scans `/product/priv-app`) and a metamodule with **OverlayFS / whiteout support**.
+* **Verification:**
+  * Verified all shell (`sh -n`), WebUI JS (`node --check`), and 30 unit tests covering `service.sh`, `action.sh`, `customize.sh`, and `renderDiagnostics()` scenarios (30/30 passed).
+
 ## 2026-12-26 — Fix 8-Hour Unlock Desktop Reload Spinner (`ThemeReceiver-drm`), 20-Language WebUI & Docs Sync
 * **Root-Cause Fix for Intermittent Desktop Loading Spinner on Unlock:**
   * On HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter), stale unsigned files in `/data/system/theme/miui_mod_icons` (left over by legacy CN-icon scripts) triggered Xiaomi's ~8-hour `ThemeReceiver-drm` check (`DRM_ERROR_ASSET_NOT_MATCH`). Because `/data/system/theme/miui_mod_icons` is owned by `system_theme:system_theme` (`0755`), `system_server` (`uid=1000`) could not delete it, yet still emitted `CONFIG_THEME_CHANGED` (`0x00400000`). Since HyperOS 4 disables `relaunch_keep_engine`, the launcher detached and cold-restarted its Flutter/Dart engine on the next unlock — showing a desktop loading/refresh spinner.

@@ -74,9 +74,10 @@ HyperOS 3 and HyperOS 4 use completely different launcher architectures, so **PO
 ### 2. Flash in your Root Manager
 * **Magisk / APatch:** Open Manager → **Modules** → **Install from storage** → select the ZIP → **Reboot**.
 * **KernelSU / KernelSU-Next:**
-  1. *(Recommended for KSU-Next)* Ensure a metamodule like **Hybrid-Mount** (or OverlayFS) is installed so `/product/priv-app` mounts properly.
-  2. Open KernelSU → **Modules** → **Install** → select the ZIP → **Reboot**.
-  3. On first boot, the module automatically sets `com.miui.home` as your default `HOME` role and configures `umount_modules=false` for `com.miui.home` in KSU!
+  1. **Requires persistent root** (temp root like GhostLock activates after `PackageManagerService` scans `/product/priv-app`, so stock POCO Launcher cannot be hidden reliably).
+  2. Install a metamodule with **OverlayFS / whiteout (`mknod c 0 0`) support** — such as **Hybrid-Mount** or **meta-overlayfs** — so `/product/priv-app` mounts and hides `MiLauncherGlobal` properly. *(Note: `NoMount` does not support `c 0 0` directory whiteouts.)*
+  3. Open KernelSU → **Modules** → **Install** → select the ZIP → **Reboot**.
+  4. On first boot, the module automatically sets `com.miui.home` as your default `HOME` role and configures `umount_modules=false` for `com.miui.home` in KSU!
 
 > ⚠️ **Note for Hybrid-Mount users when updating:** After updating the module, run `sync; sync` before rebooting (or reboot twice) to ensure F2FS flushes all mounted APK files cleanly.
 

@@ -56,12 +56,59 @@ if [ -z "$KSUD_BIN" ] && [ ! -d /data/adb/ap ] && { command -v magisk >/dev/null
   IS_MAGISK=1
 fi
 
-# Check Hybrid-Mount presence (only on KernelSU / APatch) and reflect status in module.prop & log
-HM_DIR=/data/adb/modules/hybrid_mount
+# Check active metamodule presence (only on KernelSU / APatch) and reflect status in module.prop & log
+detect_metamodule() {
+  found_id=""
+  found_name=""
+  found_state="missing"
+  for d in /data/adb/modules/*; do
+    [ -d "$d" ] || continue
+    id=${d##*/}
+    is_meta=0
+    case "$id" in
+      hybrid_mount|meta-overlayfs|meta_overlayfs|magic_mount_rs|mountify|nomount|NoMount) is_meta=1 ;;
+    esac
+    if [ "$is_meta" -eq 0 ] && [ -f "$d/module.prop" ] && grep -q '^metamodule=1$' "$d/module.prop" 2>/dev/null; then
+      is_meta=1
+    fi
+    [ "$is_meta" -eq 1 ] || continue
+    if [ -f "$d/remove" ]; then
+      continue
+    fi
+    name=$(sed -n 's/^name=//p' "$d/module.prop" 2>/dev/null | head -n 1)
+    [ -n "$name" ] || name="$id"
+    if [ -f "$d/disable" ]; then
+      if [ "$found_state" = "missing" ]; then
+        found_id="$id"
+        found_name="$name"
+        found_state="disabled"
+      fi
+      continue
+    fi
+    found_id="$id"
+    found_name="$name"
+    found_state="ok"
+    break
+  done
+  META_ID="$found_id"
+  META_NAME="$found_name"
+  META_STATE="$found_state"
+}
+
+META_ID=""
+META_NAME=""
+META_STATE="ok"
 HM_MISSING=0
 if [ "$IS_MAGISK" -eq 0 ]; then
-  if [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] || [ -f "$HM_DIR/remove" ]; then
+  detect_metamodule
+  if [ "$META_STATE" != "ok" ]; then
     HM_MISSING=1
+  else
+    case "$META_ID" in
+      *nomount*|*NoMount*)
+        log -t POCOCNLauncher "INFO: Detected $META_NAME ($META_ID). Note: whiteout hiding for MiLauncherGlobal requires OverlayFS/Hybrid-Mount."
+        ;;
+    esac
   fi
 fi
 
@@ -74,9 +121,9 @@ if [ -f "$PROP_FILE" ]; then
   ORIG_DESC=$(cat "$ORIG_DESC_FILE" 2>/dev/null)
   if [ "$HM_MISSING" -eq 1 ]; then
     touch "$MODDIR/.hybrid_mount_missing" 2>/dev/null || true
-    log -t POCOCNLauncher "WARNING: Hybrid-Mount is not installed or disabled. Install Hybrid-Mount for proper operation."
+    log -t POCOCNLauncher "WARNING: No active metamodule (Hybrid-Mount / meta-overlayfs) found. Install one for proper operation."
     if [ -n "$ORIG_DESC" ] && ! grep -q '^description=⚠️' "$PROP_FILE"; then
-      WARN_PREFIX="⚠️ [Hybrid-Mount не установлен! Установите Hybrid-Mount для правильной работы модуля / Hybrid-Mount is not installed — required for proper operation] "
+      WARN_PREFIX="⚠️ [Hybrid-Mount / метамодуль не установлен! / No active metamodule found — install Hybrid-Mount or meta-overlayfs] "
       NEW_DESC="$WARN_PREFIX$ORIG_DESC"
       awk -v d="$NEW_DESC" 'BEGIN{done=0} /^description=/{if(!done){print "description=" d; done=1; next}} {print}' "$PROP_FILE" > "$PROP_FILE.tmp" && mv "$PROP_FILE.tmp" "$PROP_FILE"
     fi
