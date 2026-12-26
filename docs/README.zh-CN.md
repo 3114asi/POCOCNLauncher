@@ -55,7 +55,7 @@ HyperOS 3 和 HyperOS 4 使用完全不同的桌面架构，因此 **POCOCNLaunc
 
 | 分支 | 版本格式 | 当前版本 | 架构 | 目标系统 |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（内嵌 `.rust_runtime`） | Android 17 / HyperOS 4 Global、EEA、RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（系统运行时） | Android 17 / HyperOS 4 Global、EEA、RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX**（HOS3 最终稳定版） | Android 15–16 / HyperOS 3 Global、EEA、RU |
 
 > 🔄 **智能分支自动更新：**
@@ -101,7 +101,7 @@ HyperOS 3 和 HyperOS 4 使用完全不同的桌面架构，因此 **POCOCNLaunc
 
 * 💳 **国际银行卡（Mastercard）：** `5324 1030 0026 8490` *（俄罗斯境外）*
 * 💳 **俄罗斯银行卡（МИР）：** `2204 3206 8152 8073` *（俄罗斯境内）*
-* 📱 **模块内入口：** 点击模块卡片上的 **WebUI** 按钮（紧邻更新按钮左侧），即可打开 **浅色主题诊断窗口**（检查 Hybrid-Mount、`com.miui.home`、HOME 角色、`umount_modules` 和 Rust 运行时），并点击 **`$`** 按钮查看付款详情！
+* 📱 **模块内入口：** 点击模块卡片上的 **WebUI** 按钮（紧邻更新按钮左侧），打开**浅色主题诊断窗口**（检查 Hybrid-Mount、`com.miui.home`、HOME 角色、`umount_modules`、Rust 运行时与 Theme DRM 防护）；点击卡片上的 **`$`** 按钮（或 WebUI 中的 `DONATE.md`）即可打开独立赞赏页！
 * 📄 **完整详情：** [DONATE.md](../DONATE.md)（付款方式通过 [`donate.json`](../donate.json) 同步）。
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3 和 HyperOS 4 使用完全不同的桌面架构，因此 **POCOCNLaunc
 </details>
 
 <details>
-<summary><b>为什么 HyperOS 4（约 174 MB）比 HyperOS 3（约 97 MB）更大？</b></summary>
+<summary><b>为什么 HyperOS 4（约 157 MB）比 HyperOS 3（约 97 MB）更大？</b></summary>
 
-从 HyperOS 4 开始，小米将系统桌面的部分组件迁移到了 **Rust/Flutter** 引擎（`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`）。国际版 POCO ROM 未自带这些库文件，因此 `HOS4_*` 模块在内部干净地打包了官方运行时。
+从 HyperOS 4 开始，小米将系统桌面的部分模块迁移至 **Rust/Flutter** 引擎。`HyperOSLauncher.apk` 内含 AOT 编译的原生库（`libapp.so` + `libapp_launcher.so`，约 61 MB）以及国行 HyperOS 4 主题/图标资源，并直接调用系统内置的 `hyperos.rustruntime.v5`。
 </details>
 
 <details>
 <summary><b>KernelSU / Magisk 中的“更新”按钮能用吗？</b></summary>
 
 可以！每个版本都包含直接指向 `update.json`（HOS4）或 `update-hos3.json`（HOS3）的 `updateJson`。每当有新版本桌面发布时，只需在 Root 管理器中点击 **更新** 即可。
+</details>
+
+<details>
+<summary><b>为什么长时间待机后解锁，桌面有时会出现加载/刷新转圈？</b></summary>
+
+这**不是** HyperOS 的正常现象。在 HyperOS 4（`com.miui.home` `8.01.*` Rust/Flutter）上，旧脚本遗留在 `/data/system/theme/miui_mod_icons` 的未签名文件会每约 8 小时触发小米的 `ThemeReceiver-drm` 校验（`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`），导致下次解锁时 Flutter 引擎被迫销毁并重新加载。**POCOCNLauncher** 现已在安装、每次开机以及 **Action** / **WebUI** 中自动清理并防护该问题，同时保留 `/product/media/theme/miui_mod_icons/` 中的官方国行图标。
 </details>
 
 ---

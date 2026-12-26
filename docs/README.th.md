@@ -55,7 +55,7 @@ HyperOS 3 และ HyperOS 4 ใช้สถาปัตยกรรมลอ�
 
 | สาขา | รูปแบบเวอร์ชัน | เวอร์ชันปัจจุบัน | สถาปัตยกรรม | ระบบเป้าหมาย |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (รวม `.rust_runtime` มาในตัว) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (ใช้รันไทม์ระบบ) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (บิลด์เสถียรสุดท้ายของ HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **อัปเดตอัตโนมัติแยกตามสาขาอย่างชาญฉลาด:**
@@ -101,7 +101,7 @@ HyperOS 3 และ HyperOS 4 ใช้สถาปัตยกรรมลอ�
 
 * 💳 **บัตรต่างประเทศ (Mastercard):** `5324 1030 0026 8490` *(นอกประเทศรัสเซีย)*
 * 💳 **บัตรรัสเซีย (МИР):** `2204 3206 8152 8073` *(รัสเซีย)*
-* 📱 **ภายในโมดูล:** แตะปุ่ม **WebUI** บนการ์ดโมดูล (อยู่ก่อนหน้าปุ่ม Update) เพื่อเปิด**หน้าต่างวินิจฉัยธีมสว่าง** (ตรวจสอบ Hybrid-Mount, `com.miui.home`, บทบาท HOME, `umount_modules` และ Rust runtime) แล้วแตะปุ่ม **`$`** เพื่อดูรายละเอียดการชำระเงิน!
+* 📱 **ภายในโมดูล:** แตะ **WebUI** บนการ์ดโมดูล (ก่อนปุ่ม Update) เพื่อเปิด**หน้าต่างวินิจฉัยธีมสว่าง** (ตรวจ Hybrid-Mount, `com.miui.home`, บทบาท HOME, `umount_modules`, Rust runtime และการป้องกัน Theme DRM) และแตะ **`$`** บนการ์ด (หรือ `DONATE.md` ใน WebUI) เพื่อเปิดหน้าสนับสนุน
 * 📄 **รายละเอียดทั้งหมด:** [DONATE.md](../DONATE.md) (ช่องทางการชำระเงินซิงค์ผ่าน [`donate.json`](../donate.json))
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3 และ HyperOS 4 ใช้สถาปัตยกรรมลอ�
 </details>
 
 <details>
-<summary><b>ทำไม HyperOS 4 จึงมีขนาดใหญ่กว่า (~174 MB) เมื่อเทียบกับ HyperOS 3 (~97 MB)?</b></summary>
+<summary><b>ทำไม HyperOS 4 จึงมีขนาดใหญ่กว่า (~157 MB) เมื่อเทียบกับ HyperOS 3 (~97 MB)?</b></summary>
 
-ตั้งแต่ HyperOS 4 เป็นต้นไป Xiaomi ได้ย้ายบางส่วนของ System Launcher ไปใช้เอนจิน **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`) รอม Global POCO ไม่มีไลบรารีเหล่านี้มาให้ ดังนั้นโมดูล `HOS4_*` จึงรวมรันไทม์อย่างเป็นทางการไว้ภายในโมดูลอย่างครบถ้วน
+ตั้งแต่ HyperOS 4 Xiaomi ได้ย้ายบางส่วนของ Launcher ไปยัง **Rust/Flutter** ทำให้ `HyperOSLauncher.apk` มีไลบรารีเนทีฟ AOT (`libapp.so` + `libapp_launcher.so`, ~61 MB) และทรัพยากรธีม/ไอคอน CN ของ HyperOS 4 โดยใช้ `hyperos.rustruntime.v5` ที่ติดมากับ ROM
 </details>
 
 <details>
 <summary><b>ปุ่ม "Update" ใน KernelSU / Magisk ใช้งานได้หรือไม่?</b></summary>
 
 ใช้งานได้! ทุกรีลีสมี `updateJson` ที่ชี้ไปยัง `update.json` (HOS4) หรือ `update-hos3.json` (HOS3) โดยตรง เพียงแตะ **Update** ภายใน root manager ของคุณเมื่อมีลอนเชอร์เวอร์ชันใหม่ออกมา
+</details>
+
+<details>
+<summary><b>ทำไมบางครั้งมีไอคอนหมุนโหลดหน้าจอโฮมเมื่อปลดล็อกหลังไม่ได้ใช้นาน?</b></summary>
+
+อาการนี้ **ไม่ใช่** พฤติกรรมปกติ บน HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter) ไฟล์เก่าที่ไม่ได้ลงนามใน `/data/system/theme/miui_mod_icons` จะกระตุ้น `ThemeReceiver-drm` ทุก ~8 ชั่วโมง (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`) ทำให้ Flutter โหลดใหม่เมื่อปลดล็อก ปัจจุบัน **POCOCNLauncher** ล้างและป้องกันให้อัตโนมัติตอนติดตั้ง ทุกครั้งที่บูต และผ่าน **Action** / **WebUI**
 </details>
 
 ---

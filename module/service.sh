@@ -25,6 +25,23 @@ if [ -f "$MODDIR/.rust_runtime" ]; then
   set_prop_safe rust.runtime_active 1
 fi
 
+# Clean stale unsigned files in /data/system/theme left by legacy CN-icon scripts.
+# IconCustomizer reads /product/media/theme/miui_mod_icons/, whereas ThemeReceiver-drm
+# scans /data/system/theme/ every ~8h; unremovable files owned by system_theme trigger
+# DRM_ERROR_ASSET_NOT_MATCH -> CONFIG_THEME_CHANGED -> Launcher Flutter engine relaunch.
+cleanup_theme_drm_trap() {
+  [ -d "$MODDIR/system/product/media/theme" ] || return 0
+  if [ -e /data/system/theme/miui_mod_icons ] || [ -e /data/system/theme/default ]; then
+    rm -rf /data/system/theme/miui_mod_icons /data/system/theme/default 2>/dev/null || true
+    rm -rf /data/system/theme_magic/customized_icons/* 2>/dev/null || true
+    if [ -f /data/system/theme_magic/drm.log ] && grep -q 'miui_mod_icons' /data/system/theme_magic/drm.log 2>/dev/null; then
+      : > /data/system/theme_magic/drm.log 2>/dev/null || true
+    fi
+    log -t POCOCNLauncher "Cleaned stale /data/system/theme/miui_mod_icons to prevent 8h ThemeReceiver-drm CONFIG_THEME_CHANGED launcher reload"
+  fi
+}
+cleanup_theme_drm_trap
+
 # Detect root manager (Magisk uses built-in Magic Mount; KSU/APatch require Hybrid-Mount)
 KSUD_BIN=""
 for k in "$(command -v ksud 2>/dev/null)" /data/adb/ksud /data/adb/ksu/bin/ksud; do

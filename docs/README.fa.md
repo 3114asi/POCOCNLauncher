@@ -55,7 +55,7 @@ HyperOS 3 و HyperOS 4 از معماری‌های کاملاً متفاوتی ب
 
 | شاخه | فرمت نسخه | انتشار فعلی | معماری | سیستم هدف |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (همراه با `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (ران‌تایم سیستم) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (آخرین بیلد پایدار HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **به‌روزرسانی خودکار هوشمند بر اساس شاخه:**
@@ -101,7 +101,7 @@ HyperOS 3 و HyperOS 4 از معماری‌های کاملاً متفاوتی ب
 
 * 💳 **کارت بین‌المللی (Mastercard):** `5324 1030 0026 8490` *(خارج از روسیه)*
 * 💳 **کارت روسی (МИР):** `2204 3206 8152 8073` *(روسیه)*
-* 📱 **داخل ماژول:** روی دکمه **WebUI** در کارت ماژول (دقیقاً قبل از دکمه Update) ضربه بزنید تا **پنجره عیب‌یابی با تم روشن** باز شود (وضعیت Hybrid-Mount، `com.miui.home`، نقش HOME، `umount_modules` و Rust runtime را بررسی می‌کند) و برای مشاهده جزئیات پرداخت روی دکمه **`$`** ضربه بزنید!
+* 📱 **داخل ماژول:** روی دکمه **WebUI** در کارت ماژول (قبل از دکمه Update) ضربه بزنید تا **پنجره عیب‌یابی روشن** باز شود (Hybrid-Mount، `com.miui.home`، نقش HOME، `umount_modules`، ران‌تایم Rust و محافظت Theme DRM)، و برای صفحه حمایت روی دکمه **`$`** در کارت ماژول (یا `DONATE.md` در WebUI) ضربه بزنید.
 * 📄 **جزئیات کامل:** [DONATE.md](../DONATE.md) (روش‌های پرداخت از طریق [`donate.json`](../donate.json) همگام‌سازی می‌شوند).
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3 و HyperOS 4 از معماری‌های کاملاً متفاوتی ب
 </details>
 
 <details>
-<summary><b>چرا حجم HyperOS 4 (~۱۷۴ مگابایت) از HyperOS 3 (~۹۷ مگابایت) بیشتر است؟</b></summary>
+<summary><b>چرا نسخه HyperOS 4 (~157 مگابایت) از HyperOS 3 (~97 مگابایت) بزرگ‌تر است؟</b></summary>
 
-از HyperOS 4 به بعد، شیائومی بخش‌هایی از System Launcher را به موتور **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`) منتقل کرده است. رام‌های Global POCO این کتابخانه‌ها را ندارند، بنابراین ماژول `HOS4_*` زمان اجرای رسمی را به طور کامل در داخل ماژول قرار داده است.
+از HyperOS 4، شیائومی بخشی از لانچر را به موتور **Rust/Flutter** منتقل کرده است. `HyperOSLauncher.apk` شامل کتابخانه‌های بومی کامپایل‌شده AOT (`libapp.so` + `libapp_launcher.so` حدود 61 مگابایت) و منابع تم/آیکون CN است و از `hyperos.rustruntime.v5` داخلی رام استفاده می‌کند.
 </details>
 
 <details>
 <summary><b>آیا دکمه "Update" در KernelSU / Magisk کار می‌کند؟</b></summary>
 
 بله! هر نسخه شامل `updateJson` است که مستقیماً به `update.json` (HOS4) یا `update-hos3.json` (HOS3) اشاره می‌کند. هر زمان نسخه جدیدی از لانچر منتشر شد، کافیست داخل مدیر روت خود روی **Update** ضربه بزنید.
+</details>
+
+<details>
+<summary><b>چرا پس از مدتی استفاده نکردن، هنگام باز کردن قفل اسپینر بارگذاری دسکتاپ ظاهر می‌شد؟</b></summary>
+
+این رفتار **عادی نیست**. در HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter)، فایل‌های قدیمی بدون امضا در `/data/system/theme/miui_mod_icons` هر حدود ۸ ساعت بررسی `ThemeReceiver-drm` (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`) را فعال می‌کنند و باعث بارگذاری مجدد موتور Flutter هنگام باز کردن قفل می‌شوند. **POCOCNLauncher** اکنون هنگام نصب، در هر بوت و از طریق **Action** / **WebUI** آن را به‌طور خودکار پاک‌سازی می‌کند.
 </details>
 
 ---

@@ -55,7 +55,7 @@ HyperOS 3 và HyperOS 4 sử dụng kiến trúc launcher hoàn toàn khác nhau
 
 | Nhánh | Định dạng phiên bản | Bản phát hành hiện tại | Kiến trúc | Hệ thống mục tiêu |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (tích hợp sẵn `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (dùng runtime hệ thống) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Bản ổn định cuối cùng của HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Tự động cập nhật thông minh theo nhánh:**
@@ -101,7 +101,7 @@ Trong quá trình cài đặt, `customize.sh` tự động phát hiện ngôn ng
 
 * 💳 **Thẻ Quốc tế (Mastercard):** `5324 1030 0026 8490` *(ngoài nước Nga)*
 * 💳 **Thẻ Nga (МИР):** `2204 3206 8152 8073` *(trong nước Nga)*
-* 📱 **Ngay trong Module:** Nhấn nút **WebUI** trên thẻ module (ngay trước nút Cập nhật) để mở **cửa sổ chẩn đoán giao diện sáng** (kiểm tra Hybrid-Mount, `com.miui.home`, vai trò HOME, `umount_modules` và Rust runtime) và nhấn nút **`$`** để xem chi tiết thanh toán!
+* 📱 **Ngay trong Module:** Nhấn **WebUI** trên thẻ module (trước nút Cập nhật) để mở **cửa sổ chẩn đoán sáng** (kiểm tra Hybrid-Mount, `com.miui.home`, vai trò HOME, `umount_modules`, Rust runtime và bảo vệ Theme DRM), và nhấn **`$`** trên thẻ module (hoặc `DONATE.md` trong WebUI) để mở trang ủng hộ.
 * 📄 **Chi tiết đầy đủ:** [DONATE.md](../DONATE.md) (các phương thức thanh toán được đồng bộ qua [`donate.json`](../donate.json)).
 
 ---
@@ -115,15 +115,21 @@ Có! Module được thiết kế cho các thiết bị POCO chạy ROM HyperOS 
 </details>
 
 <details>
-<summary><b>Tại sao bản HyperOS 4 (~174 MB) lại nặng hơn HyperOS 3 (~97 MB)?</b></summary>
+<summary><b>Tại sao bản HyperOS 4 (~157 MB) lại nặng hơn HyperOS 3 (~97 MB)?</b></summary>
 
-Bắt đầu từ HyperOS 4, Xiaomi đã chuyển một phần của Trình khởi chạy Hệ thống sang engine **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`). Các ROM POCO Global không đi kèm những thư viện này, vì vậy module `HOS4_*` đóng gói gọn gàng bộ runtime chính thức ngay bên trong module.
+Từ HyperOS 4, Xiaomi chuyển một phần Launcher sang **Rust/Flutter**. `HyperOSLauncher.apk` chứa thư viện native AOT (`libapp.so` + `libapp_launcher.so`, ~61 MB) cùng tài nguyên chủ đề/biểu tượng CN HyperOS 4, và dùng `hyperos.rustruntime.v5` có sẵn của ROM.
 </details>
 
 <details>
 <summary><b>Nút "Cập nhật (Update)" trong KernelSU / Magisk có hoạt động không?</b></summary>
 
 Có! Mỗi bản phát hành đều đi kèm `updateJson` trỏ trực tiếp tới `update.json` (HOS4) hoặc `update-hos3.json` (HOS3). Bạn chỉ cần nhấn **Cập nhật (Update)** trong trình quản lý root mỗi khi có phiên bản launcher mới.
+</details>
+
+<details>
+<summary><b>Tại sao thỉnh thoảng hiện vòng xoay tải lại màn hình chính khi mở khóa sau nhiều giờ?</b></summary>
+
+Đó **không** phải hành vi bình thường. Trên HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter), các tệp cũ không chữ ký trong `/data/system/theme/miui_mod_icons` kích hoạt kiểm tra `ThemeReceiver-drm` mỗi ~8 giờ (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`), buộc Flutter tải lại khi mở khóa. **POCOCNLauncher** nay tự động dọn dẹp khi cài, mỗi lần khởi động và qua **Action** / **WebUI**.
 </details>
 
 ---

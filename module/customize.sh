@@ -76,6 +76,7 @@ msg() {
     ru:theme_replace) echo "- Замена /product/media/theme (CN иконки и тема)." ;;
     ru:theme_hid) echo "  Скрыто файлов штатной темы: $a1" ;;
     ru:theme_hint) echo "  После перезагрузки при необходимости примените тему по умолчанию." ;;
+    ru:theme_drm_clean) echo "- Очищен устаревший /data/system/theme/miui_mod_icons (защита от перезагрузки рабочего стола)." ;;
     ru:err_whiteout) echo "! Ошибка: не удалось скрыть $a1" ;;
     ru:cn_aod) echo "- Включён CN AOD (MIUIAodCN)" ;;
     ru:cn_av) echo "- Включена CN Лента виджетов" ;;
@@ -105,6 +106,7 @@ msg() {
     zh:theme_replace) echo "- 替换 /product/media/theme (国行图标与默认主题)。" ;;
     zh:theme_hid) echo "  已隐藏 $a1 个系统主题文件。" ;;
     zh:theme_hint) echo "  重启后如需刷新图标，请重新应用默认主题。" ;;
+    zh:theme_drm_clean) echo "- 已清理旧的 /data/system/theme/miui_mod_icons（防止 8 小时桌面重载）。" ;;
     zh:err_whiteout) echo "! 错误: 无法隐藏 $a1" ;;
     zh:cn_aod) echo "- 已启用国行息屏显示" ;;
     zh:cn_av) echo "- 已启用国行负一屏" ;;
@@ -134,6 +136,7 @@ msg() {
     zh_tw:theme_replace) echo "- 替換 /product/media/theme (陸版圖示與預設主題)。" ;;
     zh_tw:theme_hid) echo "  已隱藏 $a1 個系統主題檔案。" ;;
     zh_tw:theme_hint) echo "  重啟後如需重新整理圖示，請重新套用預設主題。" ;;
+    zh_tw:theme_drm_clean) echo "- 已清理舊的 /data/system/theme/miui_mod_icons（防止 8 小時桌面重載）。" ;;
     zh_tw:err_whiteout) echo "! 錯誤: 無法隱藏 $a1" ;;
     zh_tw:cn_aod) echo "- 已啟用陸版息屏顯示" ;;
     zh_tw:cn_av) echo "- 已啟用陸版負一屏" ;;
@@ -163,6 +166,7 @@ msg() {
     es:theme_replace) echo "- Reemplazando /product/media/theme (iconos CN)." ;;
     es:theme_hid) echo "  Ocultados $a1 archivos del tema original." ;;
     es:theme_hint) echo "  Tras reiniciar, reaplica el tema predeterminado si hace falta." ;;
+    es:theme_drm_clean) echo "- Limpiado /data/system/theme/miui_mod_icons antiguo (evita recarga del escritorio cada 8h)." ;;
     es:err_whiteout) echo "! Error: no se pudo ocultar $a1" ;;
     es:cn_aod) echo "- CN AOD activado" ;;
     es:cn_av) echo "- CN App Vault activado" ;;
@@ -192,6 +196,7 @@ msg() {
     pt:theme_replace) echo "- Substituindo /product/media/theme (ícones CN)." ;;
     pt:theme_hid) echo "  $a1 arquivos de tema ocultados." ;;
     pt:theme_hint) echo "  Após reiniciar, reaplique o tema padrão se necessário." ;;
+    pt:theme_drm_clean) echo "- Removido /data/system/theme/miui_mod_icons antigo (evita recarga da tela inicial a cada 8h)." ;;
     pt:err_whiteout) echo "! Erro: não foi possível ocultar $a1" ;;
     pt:cn_aod) echo "- CN AOD ativado" ;;
     pt:cn_av) echo "- CN App Vault ativado" ;;
@@ -221,6 +226,7 @@ msg() {
     id:theme_replace) echo "- Mengganti /product/media/theme (ikon CN)." ;;
     id:theme_hid) echo "  Menyembunyikan $a1 file tema bawaan." ;;
     id:theme_hint) echo "  Setelah reboot, terapkan ulang tema Default jika perlu." ;;
+    id:theme_drm_clean) echo "- Membersihkan /data/system/theme/miui_mod_icons lama (mencegah muat ulang layar tiap 8 jam)." ;;
     id:err_whiteout) echo "! Galat: gagal menyembunyikan $a1" ;;
     id:cn_aod) echo "- CN AOD diaktifkan" ;;
     id:cn_av) echo "- CN App Vault diaktifkan" ;;
@@ -250,6 +256,7 @@ msg() {
     tr:theme_replace) echo "- /product/media/theme değiştiriliyor (CN simgeler)." ;;
     tr:theme_hid) echo "  $a1 stok tema dosyası gizlendi." ;;
     tr:theme_hint) echo "  Yeniden başlattıktan sonra gerekirse Varsayılan temayı uygulayın." ;;
+    tr:theme_drm_clean) echo "- Eski /data/system/theme/miui_mod_icons temizlendi (8 saatlik masaüstü yenilemesini önler)." ;;
     tr:err_whiteout) echo "! Hata: $a1 gizlenemedi" ;;
     tr:cn_aod) echo "- CN AOD etkinleştirildi" ;;
     tr:cn_av) echo "- CN App Vault etkinleştirildi" ;;
@@ -279,6 +286,7 @@ msg() {
     hi:theme_replace) echo "- /product/media/theme बदला जा रहा है (CN आइकन)।" ;;
     hi:theme_hid) echo "  $a1 स्टॉक थीम फ़ाइलें छिपाई गईं।" ;;
     hi:theme_hint) echo "  रीबूट के बाद आवश्यकतानुसार डिफ़ॉल्ट थीम लागू करें।" ;;
+    hi:theme_drm_clean) echo "- पुराना /data/system/theme/miui_mod_icons हटाया गया (8 घंटे के डेस्कटॉप रीलोड को रोकता है)।" ;;
     hi:err_whiteout) echo "! त्रुटि: $a1 को छिपाया नहीं जा सका" ;;
     hi:cn_aod) echo "- CN AOD सक्षम किया गया" ;;
     hi:cn_av) echo "- CN App Vault सक्षम किया गया" ;;
@@ -308,6 +316,7 @@ msg() {
     ar:theme_replace) echo "- استبدال /product/media/theme (أيقونات CN)." ;;
     ar:theme_hid) echo "  تم إخفاء $a1 ملف سمة أصلية." ;;
     ar:theme_hint) echo "  بعد إعادة التشغيل، أعد تطبيق السمة الافتراضية إذا لزم الأمر." ;;
+    ar:theme_drm_clean) echo "- تم تنظيف /data/system/theme/miui_mod_icons القديم (يمنع إعادة تحميل سطح المكتب كل 8 ساعات)." ;;
     ar:err_whiteout) echo "! خطأ: تعذر إخفاء $a1" ;;
     ar:cn_aod) echo "- تم تفعيل CN AOD" ;;
     ar:cn_av) echo "- تم تفعيل CN App Vault" ;;
@@ -337,6 +346,7 @@ msg() {
     vi:theme_replace) echo "- Thay thế /product/media/theme (biểu tượng CN)." ;;
     vi:theme_hid) echo "  Đã ẩn $a1 tệp chủ đề gốc." ;;
     vi:theme_hint) echo "  Sau khi khởi động lại, áp dụng lại chủ đề Mặc định nếu cần." ;;
+    vi:theme_drm_clean) echo "- Đã dọn /data/system/theme/miui_mod_icons cũ (ngăn tải lại màn hình chính mỗi 8 giờ)." ;;
     vi:err_whiteout) echo "! Lỗi: không thể ẩn $a1" ;;
     vi:cn_aod) echo "- Đã bật CN AOD" ;;
     vi:cn_av) echo "- Đã bật CN App Vault" ;;
@@ -366,6 +376,7 @@ msg() {
     th:theme_replace) echo "- กำลังแทนที่ /product/media/theme (ไอคอน CN)" ;;
     th:theme_hid) echo "  ซ่อนไฟล์ธีมเดิมแล้ว $a1 ไฟล์" ;;
     th:theme_hint) echo "  หลังรีบูต หากจำเป็นให้ใช้ธีมเริ่มต้นอีกครั้ง" ;;
+    th:theme_drm_clean) echo "- ล้าง /data/system/theme/miui_mod_icons เก่าแล้ว (ป้องกันหน้าจอโฮมโหลดใหม่ทุก 8 ชม.)" ;;
     th:err_whiteout) echo "! ข้อผิดพลาด: ไม่สามารถซ่อน $a1" ;;
     th:cn_aod) echo "- เปิดใช้งาน CN AOD แล้ว" ;;
     th:cn_av) echo "- เปิดใช้งาน CN App Vault แล้ว" ;;
@@ -395,6 +406,7 @@ msg() {
     de:theme_replace) echo "- Ersetze /product/media/theme (CN-Icons)." ;;
     de:theme_hid) echo "  $a1 Standard-Theme-Dateien ausgeblendet." ;;
     de:theme_hint) echo "  Nach Neustart ggf. Standard-Design erneut anwenden." ;;
+    de:theme_drm_clean) echo "- Altes /data/system/theme/miui_mod_icons bereinigt (verhindert 8h-Launcher-Neuladen)." ;;
     de:err_whiteout) echo "! Fehler: $a1 konnte nicht ausgeblendet werden" ;;
     de:cn_aod) echo "- CN AOD aktiviert" ;;
     de:cn_av) echo "- CN App Vault aktiviert" ;;
@@ -424,6 +436,7 @@ msg() {
     fr:theme_replace) echo "- Remplacement de /product/media/theme (icônes CN)." ;;
     fr:theme_hid) echo "  $a1 fichiers du thème d'origine masqués." ;;
     fr:theme_hint) echo "  Après redémarrage, réappliquez le thème par défaut si besoin." ;;
+    fr:theme_drm_clean) echo "- Ancien /data/system/theme/miui_mod_icons nettoyé (empêche le rechargement toutes les 8h)." ;;
     fr:err_whiteout) echo "! Erreur : impossible de masquer $a1" ;;
     fr:cn_aod) echo "- CN AOD activé" ;;
     fr:cn_av) echo "- CN App Vault activé" ;;
@@ -453,6 +466,7 @@ msg() {
     it:theme_replace) echo "- Sostituzione /product/media/theme (icone CN)." ;;
     it:theme_hid) echo "  Nascosti $a1 file del tema stock." ;;
     it:theme_hint) echo "  Dopo il riavvio, riapplica il tema Predefinito se necessario." ;;
+    it:theme_drm_clean) echo "- Pulito /data/system/theme/miui_mod_icons obsoleto (evita il ricaricamento ogni 8h)." ;;
     it:err_whiteout) echo "! Errore: impossibile nascondere $a1" ;;
     it:cn_aod) echo "- CN AOD attivato" ;;
     it:cn_av) echo "- CN App Vault attivato" ;;
@@ -482,6 +496,7 @@ msg() {
     pl:theme_replace) echo "- Podmiana /product/media/theme (ikony CN)." ;;
     pl:theme_hid) echo "  Ukryto $a1 plików motywu." ;;
     pl:theme_hint) echo "  Po restarcie zastosuj ponownie motyw domyślny w razie potrzeby." ;;
+    pl:theme_drm_clean) echo "- Wyczyszczono stary /data/system/theme/miui_mod_icons (zapobiega przeładowaniu pulpitu co 8h)." ;;
     pl:err_whiteout) echo "! Błąd: nie udało się ukryć $a1" ;;
     pl:cn_aod) echo "- Włączono CN AOD" ;;
     pl:cn_av) echo "- Włączono CN App Vault" ;;
@@ -511,6 +526,7 @@ msg() {
     uk:theme_replace) echo "- Заміна /product/media/theme (CN іконки та тема)." ;;
     uk:theme_hid) echo "  Приховано файлів стандартної теми: $a1" ;;
     uk:theme_hint) echo "  Після перезавантаження за потреби застосуйте тему за замовчуванням." ;;
+    uk:theme_drm_clean) echo "- Очищено застарілий /data/system/theme/miui_mod_icons (захист від перезавантаження робочого столу)." ;;
     uk:err_whiteout) echo "! Помилка: не вдалося приховати $a1" ;;
     uk:cn_aod) echo "- Увімкнено CN AOD" ;;
     uk:cn_av) echo "- Увімкнено CN Стрічку віджетів" ;;
@@ -540,6 +556,7 @@ msg() {
     ja:theme_replace) echo "- /product/media/theme を置換中 (CN アイコン)。" ;;
     ja:theme_hid) echo "  標準テーマファイルを $a1 件非表示にしました。" ;;
     ja:theme_hint) echo "  再起動後、必要に応じてデフォルトテーマを再適用してください。" ;;
+    ja:theme_drm_clean) echo "- 古い /data/system/theme/miui_mod_icons を削除しました（8時間ごとの再読み込みを防止）。" ;;
     ja:err_whiteout) echo "! エラー: $a1 を非表示にできませんでした" ;;
     ja:cn_aod) echo "- CN AOD を有効化" ;;
     ja:cn_av) echo "- CN App Vault を有効化" ;;
@@ -569,6 +586,7 @@ msg() {
     ko:theme_replace) echo "- /product/media/theme 교체 중 (CN 아이콘)." ;;
     ko:theme_hid) echo "  기본 테마 파일 $a1개 숨김." ;;
     ko:theme_hint) echo "  재부팅 후 필요시 기본 테마를 다시 적용하세요." ;;
+    ko:theme_drm_clean) echo "- 오래된 /data/system/theme/miui_mod_icons 정리됨 (8시간마다 바탕화면 새로고침 방지)." ;;
     ko:err_whiteout) echo "! 오류: $a1 숨기기 실패" ;;
     ko:cn_aod) echo "- CN AOD 활성화됨" ;;
     ko:cn_av) echo "- CN App Vault 활성화됨" ;;
@@ -598,6 +616,7 @@ msg() {
     fa:theme_replace) echo "- جایگزینی /product/media/theme (آیکون‌های CN)." ;;
     fa:theme_hid) echo "  $a1 فایل تم اصلی مخفی شد." ;;
     fa:theme_hint) echo "  پس از راه‌اندازی مجدد، در صورت نیاز تم پیش‌فرض را اعمال کنید." ;;
+    fa:theme_drm_clean) echo "- مسیر قدیمی /data/system/theme/miui_mod_icons پاک‌سازی شد (جلوگیری از بارگذاری مجدد هر ۸ ساعت)." ;;
     fa:err_whiteout) echo "! خطا: مخفی‌سازی $a1 ناموفق بود" ;;
     fa:cn_aod) echo "- CN AOD فعال شد" ;;
     fa:cn_av) echo "- CN App Vault فعال شد" ;;
@@ -627,6 +646,7 @@ msg() {
     *:theme_replace) echo "- Replacing /product/media/theme (CN icons, default theme, widgets)." ;;
     *:theme_hid) echo "  Hid $a1 stock theme file(s)." ;;
     *:theme_hint) echo "  After rebooting, re-apply Default in Theme Store if needed." ;;
+    *:theme_drm_clean) echo "- Cleaned legacy /data/system/theme/miui_mod_icons (prevents 8h desktop reload spinner)." ;;
     *:err_whiteout) echo "! Error: couldn't hide $a1" ;;
     *:cn_aod) echo "- CN AOD enabled (MIUIAodCN, stock MIUIAod hidden)" ;;
     *:cn_av) echo "- CN App Vault enabled (MIUIGlobalMinusScreenWidget hidden)" ;;
@@ -738,6 +758,14 @@ if [ -f "$THEME/.replace" ]; then
     [ "$count" -gt 0 ] && ui_print "$(msg theme_hid "$count")"
   fi
   ui_print "$(msg theme_hint)"
+  if [ -e /data/system/theme/miui_mod_icons ] || [ -e /data/system/theme/default ]; then
+    rm -rf /data/system/theme/miui_mod_icons /data/system/theme/default 2>/dev/null || true
+    rm -rf /data/system/theme_magic/customized_icons/* 2>/dev/null || true
+    if [ -f /data/system/theme_magic/drm.log ] && grep -q 'miui_mod_icons' /data/system/theme_magic/drm.log 2>/dev/null; then
+      : > /data/system/theme_magic/drm.log 2>/dev/null || true
+    fi
+    ui_print "$(msg theme_drm_clean)"
+  fi
 fi
 
 hide_dir "$POCO_DIR" "MiLauncherGlobal"

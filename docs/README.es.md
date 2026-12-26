@@ -55,7 +55,7 @@ HyperOS 3 y HyperOS 4 usan arquitecturas de launcher completamente distintas, po
 
 | Rama | Formato de versión | Versión actual | Arquitectura | Sistema objetivo |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` incluido) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (usa runtime del sistema) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Compilación final estable de HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Actualizaciones automáticas inteligentes por rama:**
@@ -101,7 +101,7 @@ Detrás de cada lanzamiento hay docenas de horas de trabajo: extraer el firmware
 
 * 💳 **Tarjeta internacional (Mastercard):** `5324 1030 0026 8490` *(fuera de Rusia)*
 * 💳 **Tarjeta rusa (МИР):** `2204 3206 8152 8073` *(Rusia)*
-* 📱 **Dentro del módulo:** Toca el botón **WebUI** en la tarjeta del módulo (justo antes del botón Actualizar) para abrir la **ventana de diagnóstico de tema claro** (comprueba Hybrid-Mount, `com.miui.home`, rol HOME, `umount_modules` y el runtime de Rust) y toca el botón **`$`** para ver los datos de pago.
+* 📱 **Dentro del módulo:** Toca **WebUI** en la tarjeta del módulo (antes de Actualizar) para abrir la **ventana de diagnóstico clara** (comprueba Hybrid-Mount, `com.miui.home`, rol HOME, `umount_modules`, Rust runtime y protección Theme DRM), y toca **`$`** en la tarjeta (o `DONATE.md` en WebUI) para la página de apoyo.
 * 📄 **Detalles completos:** [DONATE.md](../DONATE.md) (los métodos de pago se sincronizan mediante [`donate.json`](../donate.json)).
 
 ---
@@ -115,15 +115,21 @@ Detrás de cada lanzamiento hay docenas de horas de trabajo: extraer el firmware
 </details>
 
 <details>
-<summary><b>¿Por qué HyperOS 4 pesa más (~174 MB) que HyperOS 3 (~97 MB)?</b></summary>
+<summary><b>¿Por qué HyperOS 4 pesa más (~157 MB) que HyperOS 3 (~97 MB)?</b></summary>
 
-A partir de HyperOS 4, Xiaomi migró partes del Launcher del Sistema a un motor **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`). Las ROMs globales de POCO no incluyen estas bibliotecas, por lo que el módulo `HOS4_*` empaqueta el runtime oficial de forma limpia dentro del módulo.
+Desde HyperOS 4, Xiaomi migró parte del Launcher a **Rust/Flutter**. `HyperOSLauncher.apk` incluye binarios nativos AOT (`libapp.so` + `libapp_launcher.so`, ~61 MB) y recursos de tema/iconos CN de HyperOS 4, usando el `hyperos.rustruntime.v5` integrado en la ROM.
 </details>
 
 <details>
 <summary><b>¿Funciona el botón "Actualizar" en KernelSU / Magisk?</b></summary>
 
 ¡Sí! Cada lanzamiento incluye `updateJson` apuntando directamente a `update.json` (HOS4) o `update-hos3.json` (HOS3). Solo toca **Actualizar** dentro de tu gestor root cada vez que se publique una nueva versión del launcher.
+</details>
+
+<details>
+<summary><b>¿Por qué aparecía un spinner de carga al desbloquear tras varias horas en reposo?</b></summary>
+
+Ese spinner **no** es normal. En HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter), archivos antiguos sin firmar en `/data/system/theme/miui_mod_icons` activan cada ~8 horas `ThemeReceiver-drm` (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`), obligando a recargar el motor Flutter al desbloquear. **POCOCNLauncher** ahora lo limpia y protege automáticamente al instalar, en cada arranque y desde **Action** / **WebUI**, manteniendo los iconos CN en `/product/media/theme/miui_mod_icons/`.
 </details>
 
 ---

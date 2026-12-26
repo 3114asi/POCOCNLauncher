@@ -55,7 +55,7 @@ HyperOS 3 dan HyperOS 4 menggunakan arsitektur launcher yang sama sekali berbeda
 
 | Cabang | Format Versi | Rilis Saat Ini | Arsitektur | Sistem Target |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` disertakan) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (runtime sistem) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Build stabil final HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Pembaruan Otomatis Cabang Cerdas:**
@@ -101,7 +101,7 @@ Di balik setiap rilis terdapat puluhan jam kerja: mengekstrak firmware resmi CN 
 
 * 💳 **Kartu Internasional (Mastercard):** `5324 1030 0026 8490` *(di luar Rusia)*
 * 💳 **Kartu Rusia (МИР):** `2204 3206 8152 8073` *(Rusia)*
-* 📱 **Di Dalam Modul:** Ketuk tombol **WebUI** pada kartu modul (tepat sebelum tombol Perbarui) untuk membuka **jendela diagnostik tema terang** (memeriksa Hybrid-Mount, `com.miui.home`, peran HOME, `umount_modules`, dan runtime Rust) lalu ketuk tombol **`$`** untuk detail pembayaran!
+* 📱 **Di Dalam Modul:** Ketuk **WebUI** pada kartu modul (sebelum Perbarui) untuk membuka **jendela diagnostik tema terang** (Hybrid-Mount, `com.miui.home`, peran HOME, `umount_modules`, runtime Rust, dan pelindung Theme DRM), serta ketuk **`$`** di kartu modul (atau `DONATE.md` di WebUI) untuk halaman dukungan.
 * 📄 **Detail Lengkap:** [DONATE.md](../DONATE.md) (metode pembayaran disinkronkan melalui [`donate.json`](../donate.json)).
 
 ---
@@ -115,15 +115,21 @@ Ya! Modul ini dirancang untuk perangkat POCO yang menjalankan ROM HyperOS 3 / Hy
 </details>
 
 <details>
-<summary><b>Mengapa HyperOS 4 lebih besar (~174 MB) daripada HyperOS 3 (~97 MB)?</b></summary>
+<summary><b>Mengapa HyperOS 4 lebih besar (~157 MB) daripada HyperOS 3 (~97 MB)?</b></summary>
 
-Mulai HyperOS 4, Xiaomi memigrasikan sebagian Launcher Sistem ke mesin **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`). ROM POCO Global tidak menyertakan pustaka ini, sehingga modul `HOS4_*` membundel runtime resmi dengan bersih di dalam modul.
+Sejak HyperOS 4, Xiaomi memigrasikan sebagian Launcher ke **Rust/Flutter**. `HyperOSLauncher.apk` berisi biner native AOT (`libapp.so` + `libapp_launcher.so`, ~61 MB) serta aset tema/ikon CN HyperOS 4, sambil memakai `hyperos.rustruntime.v5` bawaan ROM.
 </details>
 
 <details>
 <summary><b>Apakah tombol "Perbarui" di KernelSU / Magisk berfungsi?</b></summary>
 
 Ya! Setiap rilis menyertakan `updateJson` yang mengarah langsung ke `update.json` (HOS4) atau `update-hos3.json` (HOS3). Cukup ketuk **Perbarui** di dalam manajer root Anda setiap kali versi launcher baru dirilis.
+</details>
+
+<details>
+<summary><b>Mengapa spinner pemuatan kadang muncul saat membuka kunci setelah lama tidak digunakan?</b></summary>
+
+Spinner itu **bukan** perilaku normal HyperOS. Pada HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter), file lama tanpa tanda tangan di `/data/system/theme/miui_mod_icons` memicu pemeriksaan `ThemeReceiver-drm` setiap ~8 jam (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`), sehingga mesin Flutter memuat ulang saat dibuka. **POCOCNLauncher** kini otomatis membersihkannya saat instalasi, tiap boot, dan lewat **Action** / **WebUI**.
 </details>
 
 ---

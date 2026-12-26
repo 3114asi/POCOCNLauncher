@@ -55,7 +55,7 @@ HyperOS 3와 HyperOS 4는 완전히 다른 런처 아키텍처를 사용하므�
 
 | 브랜치 | 버전 형식 | 현재 릴리스 | 아키텍처 | 대상 시스템 |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` 포함) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (시스템 런타임) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (최종 안정 HOS3 빌드) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **스마트 브랜치 자동 업데이트:**
@@ -101,7 +101,7 @@ HyperOS 3와 HyperOS 4는 완전히 다른 런처 아키텍처를 사용하므�
 
 * 💳 **해외 카드 (Mastercard):** `5324 1030 0026 8490` *(러시아 외 지역)*
 * 💳 **러시아 카드 (МИР):** `2204 3206 8152 8073` *(러시아)*
-* 📱 **모듈 내부에서 확인:** 모듈 카드의 **WebUI** 버튼(업데이트 버튼 바로 앞)을 눌러 **라이트 테마 진단 창**(Hybrid-Mount, `com.miui.home`, HOME 역할, `umount_modules`, Rust 런타임 확인)을 열고 **`$`** 버튼을 눌러 결제 세부 정보를 확인하세요!
+* 📱 **모듈 내부:** 모듈 카드의 **WebUI** 버튼(업데이트 버튼 왼쪽)을 눌러 **라이트 테마 진단 창**(Hybrid-Mount, `com.miui.home`, HOME 역할, `umount_modules`, Rust 런타임, Theme DRM 보호)을 열고, 카드의 **`$`** 버튼(또는 WebUI 내 `DONATE.md`)으로 후원 페이지를 열 수 있습니다.
 * 📄 **전체 세부 정보:** [DONATE.md](../DONATE.md) (결제 수단은 [`donate.json`](../donate.json)을 통해 동기화됩니다).
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3와 HyperOS 4는 완전히 다른 런처 아키텍처를 사용하므�
 </details>
 
 <details>
-<summary><b>왜 HyperOS 4(~174 MB)가 HyperOS 3(~97 MB)보다 용량이 더 큰가요?</b></summary>
+<summary><b>HyperOS 4(~157 MB)가 HyperOS 3(~97 MB)보다 큰 이유는 무엇인가요?</b></summary>
 
-HyperOS 4부터 Xiaomi는 시스템 런처의 일부를 **Rust/Flutter** 엔진(`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`)으로 마이그레이션했습니다. 글로벌 POCO ROM에는 이러한 라이브러리가 기본 탑재되어 있지 않으므로 `HOS4_*` 모듈 내부에 공식 런타임을 깔끔하게 번들링합니다.
+HyperOS 4부터 Xiaomi는 런처 일부를 **Rust/Flutter** 엔진으로 이전했습니다. `HyperOSLauncher.apk`에는 AOT 컴파일된 네이티브 라이브러리(`libapp.so` + `libapp_launcher.so`, 약 61 MB)와 CN 테마/아이콘이 포함되며, ROM에 내장된 `hyperos.rustruntime.v5`를 사용합니다.
 </details>
 
 <details>
 <summary><b>KernelSU / Magisk의 "업데이트" 버튼이 작동하나요?</b></summary>
 
 네! 모든 릴리스에는 `update.json`(HOS4) 또는 `update-hos3.json`(HOS3)을 직접 가리키는 `updateJson`이 포함되어 있습니다. 새 런처 버전이 출시될 때마다 루트 관리자 내에서 **업데이트**를 누르기만 하면 됩니다.
+</details>
+
+<details>
+<summary><b>오랜 대기 후 잠금 해제 시 바탕화면 로딩 스피너가 뜨는 이유는?</b></summary>
+
+이는 **정상** 동작이 아닙니다. HyperOS 4(`com.miui.home` `8.01.*` Rust/Flutter)에서 `/data/system/theme/miui_mod_icons`에 남은 오래된 미서명 파일이 약 8시간마다 `ThemeReceiver-drm`(`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`)을 유발하여 잠금 해제 시 Flutter 엔진이 재시작됩니다. 이제 **POCOCNLauncher**가 설치, 부팅, **Action** / **WebUI**에서 자동으로 정리하고 보호합니다.
 </details>
 
 ---

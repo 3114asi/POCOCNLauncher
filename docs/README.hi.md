@@ -55,7 +55,7 @@ HyperOS 3 और HyperOS 4 पूरी तरह से अलग लॉन्�
 
 | ब्रांच | वर्ज़न फ़ॉर्मैट | वर्तमान रिलीज़ | आर्किटेक्चर | लक्षित सिस्टम |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` बंडल्ड) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (सिस्टम रनटाइम) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (अंतिम स्थिर HOS3 बिल्ड) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **स्मार्ट ब्रांच ऑटो-अपडेट:**
@@ -101,7 +101,7 @@ HyperOS 3 और HyperOS 4 पूरी तरह से अलग लॉन्�
 
 * 💳 **अंतर्राष्ट्रीय कार्ड (Mastercard):** `5324 1030 0026 8490` *(रूस के बाहर)*
 * 💳 **रूसी कार्ड (МИР):** `2204 3206 8152 8073` *(रूस)*
-* 📱 **मॉड्यूल के अंदर:** **लाइट-थीम डायग्नोस्टिक्स विंडो** खोलने के लिए मॉड्यूल कार्ड पर **WebUI** बटन (Update बटन से ठीक पहले) टैप करें (जो Hybrid-Mount, `com.miui.home`, HOME रोल, `umount_modules`, और Rust रनटाइम की जाँच करता है) और भुगतान विवरण के लिए **`$`** बटन टैप करें!
+* 📱 **मॉड्यूल के अंदर:** **लाइट-थीम डायग्नोस्टिक्स विंडो** खोलने के लिए मॉड्यूल कार्ड पर **WebUI** (Update से पहले) टैप करें (Hybrid-Mount, `com.miui.home`, HOME भूमिका, `umount_modules`, Rust रनटाइम और Theme DRM सुरक्षा), और सहायता पेज के लिए कार्ड पर **`$`** (या WebUI में `DONATE.md`) टैप करें।
 * 📄 **पूरा विवरण:** [DONATE.md](../DONATE.md) (भुगतान विधियाँ [`donate.json`](../donate.json) के माध्यम से सिंक होती हैं)।
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3 और HyperOS 4 पूरी तरह से अलग लॉन्�
 </details>
 
 <details>
-<summary><b>HyperOS 4 (~174 MB) का आकार HyperOS 3 (~97 MB) से बड़ा क्यों है?</b></summary>
+<summary><b>HyperOS 4 (~157 MB) का आकार HyperOS 3 (~97 MB) से बड़ा क्यों है?</b></summary>
 
-HyperOS 4 से शुरू करते हुए, Xiaomi ने System Launcher के कुछ हिस्सों को **Rust/Flutter** इंजन (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`) पर माइग्रेट कर दिया है। Global POCO ROM में ये लाइब्रेरी नहीं आती हैं, इसलिए `HOS4_*` मॉड्यूल आधिकारिक रनटाइम को मॉड्यूल के अंदर ही साफ़ तौर पर बंडल करता है।
+HyperOS 4 से Xiaomi ने लॉन्चर के कुछ हिस्सों को **Rust/Flutter** इंजन पर स्थानांतरित किया है। `HyperOSLauncher.apk` में AOT-कंपाइल नेटिव लाइब्रेरी (`libapp.so` + `libapp_launcher.so`, ~61 MB) और CN थीम/आइकन संसाधन शामिल हैं, और यह ROM के अंतर्निर्मित `hyperos.rustruntime.v5` का उपयोग करता है।
 </details>
 
 <details>
 <summary><b>क्या KernelSU / Magisk में "Update" बटन काम करता है?</b></summary>
 
 हाँ! हर रिलीज़ में `updateJson` शामिल होता है जो सीधे `update.json` (HOS4) या `update-hos3.json` (HOS3) की ओर इंगित करता है। जब भी नया लॉन्चर वर्ज़न रिलीज़ हो, बस अपने रूट मैनेजर के अंदर **Update** पर टैप करें।
+</details>
+
+<details>
+<summary><b>लंबे समय बाद अनलॉक करने पर डेस्कटॉप पर लोडिंग स्पिनर क्यों दिखता था?</b></summary>
+
+यह **सामान्य** व्यवहार नहीं है। HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter) पर `/data/system/theme/miui_mod_icons` में बची पुरानी अनसाइंड फ़ाइलें हर ~8 घंटे में `ThemeReceiver-drm` जांच (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`) ट्रिगर करती थीं, जिससे Flutter इंजन अनलॉक पर फिर से लोड होता था। **POCOCNLauncher** अब इंस्टॉलेशन, हर बूट और **Action** / **WebUI** में इसे स्वतः साफ़ करता है।
 </details>
 
 ---

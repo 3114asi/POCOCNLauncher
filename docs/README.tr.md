@@ -55,7 +55,7 @@ HyperOS 3 ve HyperOS 4 tamamen farklı başlatıcı mimarileri kullanır; bu ned
 
 | Dal | Sürüm Formatı | Güncel Sürüm | Mimari | Hedef Sistem |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (`.rust_runtime` dahil) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (sistem çalışma zamanı) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (Son kararlı HOS3 derlemesi) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Akıllı Dal Otomatik Güncellemeleri:**
@@ -101,7 +101,7 @@ Her sürümün arkasında onlarca saatlik çalışma var: resmi CN HyperOS 4/3 y
 
 * 💳 **Uluslararası Kart (Mastercard):** `5324 1030 0026 8490` *(Rusya dışı)*
 * 💳 **Rus Kartı (МИР):** `2204 3206 8152 8073` *(Rusya)*
-* 📱 **Modül İçinden:** **Açık tema tanılama penceresini** açmak için modül kartındaki **WebUI** düğmesine (Güncelle düğmesinin hemen önünde) dokunun (Hybrid-Mount, `com.miui.home`, HOME rolü, `umount_modules` ve Rust çalışma zamanını kontrol eder) ve ödeme bilgileri için **`$`** düğmesine dokunun!
+* 📱 **Modül İçinden:** Modül kartındaki **WebUI** düğmesine (Güncelle'den önce) dokunarak **açık tema tanılama penceresini** açın (Hybrid-Mount, `com.miui.home`, HOME rolü, `umount_modules`, Rust runtime ve Theme DRM koruması); destek sayfası için karttaki **`$`** düğmesine (veya WebUI içindeki `DONATE.md` bağlantısına) dokunun.
 * 📄 **Tam Ayrıntılar:** [DONATE.md](../DONATE.md) (ödeme yöntemleri [`donate.json`](../donate.json) üzerinden senkronize edilir).
 
 ---
@@ -115,15 +115,21 @@ Evet! Global, EEA, RU, ID, TR veya TW HyperOS 3 / HyperOS 4 ROM'larına sahip PO
 </details>
 
 <details>
-<summary><b>HyperOS 4 (~174 MB) neden HyperOS 3'ten (~97 MB) daha büyük?</b></summary>
+<summary><b>HyperOS 4 (~157 MB) neden HyperOS 3'ten (~97 MB) daha büyük?</b></summary>
 
-HyperOS 4'ten itibaren Xiaomi, Sistem Başlatıcısı'nın bazı bölümlerini **Rust/Flutter** motoruna (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`) taşıdı. Global POCO ROM'ları bu kitaplıkları içermediği için `HOS4_*` modülü resmi çalışma zamanını temiz bir şekilde modülün içine dahil eder.
+HyperOS 4 ile Xiaomi, başlatıcının bir bölümünü **Rust/Flutter** motoruna taşıdı. `HyperOSLauncher.apk`, AOT derlenmiş yerel kütüphaneleri (`libapp.so` + `libapp_launcher.so`, ~61 MB) ve HyperOS 4 CN tema/simge kaynaklarını içerir; ROM'daki yerleşik `hyperos.rustruntime.v5` kullanılır.
 </details>
 
 <details>
 <summary><b>KernelSU / Magisk içindeki "Güncelle" düğmesi çalışıyor mu?</b></summary>
 
 Evet! Her sürüm, doğrudan `update.json` (HOS4) veya `update-hos3.json` (HOS3) dosyasına işaret eden `updateJson` içerir. Yeni bir başlatıcı sürümü yayınlandığında root yöneticinizin içinden **Güncelle**'ye dokunmanız yeterlidir.
+</details>
+
+<details>
+<summary><b>Uzun süre boşta kaldıktan sonra kilit açarken neden masaüstü yükleme simgesi görünüyordu?</b></summary>
+
+Bu **normal** değildir. HyperOS 4'te (`com.miui.home` `8.01.*` Rust/Flutter), eski CN simge betiklerinden kalan `/data/system/theme/miui_mod_icons` dosyaları her ~8 saatte bir `ThemeReceiver-drm` kontrolünü (`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`) tetikleyerek Flutter motorunu kilit açılışında yeniden başlatır. **POCOCNLauncher** artık bunu kurulumda, her açılışta ve **Action** / **WebUI** ile otomatik temizler.
 </details>
 
 ---

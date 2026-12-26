@@ -55,7 +55,7 @@
 
 | الفرع | صيغة الإصدار | الإصدار الحالي | البنية | النظام المستهدف |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (مُدمج مع `.rust_runtime`) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter** (بيئة النظام) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX** (آخر بناء مستقر لـ HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **تحديثات تلقائية ذكية حسب الفرع:**
@@ -101,7 +101,7 @@
 
 * 💳 **بطاقة دولية (Mastercard):** `5324 1030 0026 8490` *(خارج روسيا)*
 * 💳 **بطاقة روسية (МИР):** `2204 3206 8152 8073` *(روسيا)*
-* 📱 **داخل الوحدة:** اضغط على زر **WebUI** في بطاقة الوحدة (مباشرة قبل زر Update) لفتح **نافذة التشخيص ذات السمة الفاتحة** (تتحقق من Hybrid-Mount و `com.miui.home` ودور HOME و `umount_modules` وبيئة Rust) واضغط على زر **`$`** لعرض تفاصيل الدفع!
+* 📱 **داخل الوحدة:** اضغط على زر **WebUI** في بطاقة الوحدة (قبل زر Update) لفتح **نافذة التشخيص الفاتحة** (تفحص Hybrid-Mount و`com.miui.home` ودور HOME و`umount_modules` وبيئة Rust وحماية Theme DRM)، واضغط على **`$`** في البطاقة (أو رابط `DONATE.md` داخل WebUI) لفتح صفحة الدعم.
 * 📄 **التفاصيل الكاملة:** [DONATE.md](../DONATE.md) (تتم مزامنة طرق الدفع عبر [`donate.json`](../donate.json)).
 
 ---
@@ -115,15 +115,21 @@
 </details>
 
 <details>
-<summary><b>لماذا حجم HyperOS 4 (~174 ميجابايت) أكبر من HyperOS 3 (~97 ميجابايت)؟</b></summary>
+<summary><b>لماذا حجم HyperOS 4 (~157 ميجابايت) أكبر من HyperOS 3 (~97 ميجابايت)؟</b></summary>
 
-بدءاً من HyperOS 4، نقلت شاومي أجزاءً من مشغّل النظام إلى محرك **Rust/Flutter** (`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`). لا تتضمن رومات POCO العالمية هذه المكتبات، لذا تدمج وحدة `HOS4_*` بيئة التشغيل الرسمية بشكل نظيف داخل الوحدة.
+بدءاً من HyperOS 4، نقلت Xiaomi أجزاء من المشغل إلى محرك **Rust/Flutter**. يحتوي `HyperOSLauncher.apk` على مكتبات أصلية مجمعة مسبقاً (`libapp.so` + `libapp_launcher.so` بحجم ~61 ميجابايت) بالإضافة إلى ملفات السمة والأيقونات الصينية، بينما يستخدم `hyperos.rustruntime.v5` المدمج في النظام.
 </details>
 
 <details>
 <summary><b>هل يعمل زر "Update" في KernelSU / Magisk؟</b></summary>
 
 نعم! يتضمن كل إصدار ملف `updateJson` يشير مباشرة إلى `update.json` (HOS4) أو `update-hos3.json` (HOS3). ما عليك سوى الضغط على **Update** داخل مدير الروت عند صدور نسخة جديدة من المشغّل.
+</details>
+
+<details>
+<summary><b>لماذا كان يظهر مؤشر تحميل على سطح المكتب عند فتح القفل بعد فترة خمول طويلة؟</b></summary>
+
+هذا السلوك **ليس** طبيعياً. في HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter)، تتسبب الملفات القديمة غير الموقعة في `/data/system/theme/miui_mod_icons` بتفعيل فحص `ThemeReceiver-drm` كل ~8 ساعات (`DRM_ERROR_ASSET_NOT_MATCH` ← `CONFIG_THEME_CHANGED`)، مما يجبر محرك Flutter على إعادة التحميل عند فتح القفل. يقوم **POCOCNLauncher** الآن بتنظيف ذلك تلقائياً عند التثبيت وكل إقلاع وعبر **Action** / **WebUI**.
 </details>
 
 ---

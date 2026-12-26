@@ -55,7 +55,7 @@ HyperOS 3 と HyperOS 4 ではランチャーのアーキテクチャが完全�
 
 | ブランチ | バージョン形式 | 最新リリース | アーキテクチャ | 対象システム |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（`.rust_runtime` 同梱） | Android 17 / HyperOS 4 Global、EEA、RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383`** | **Rust / Flutter**（システムランタイム） | Android 17 / HyperOS 4 Global、EEA、RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593`** | **Java / DEX**（HOS3 最終安定ビルド） | Android 15–16 / HyperOS 3 Global、EEA、RU |
 
 > 🔄 **スマートブランチ自動更新：**
@@ -101,7 +101,7 @@ HyperOS 3 と HyperOS 4 ではランチャーのアーキテクチャが完全�
 
 * 💳 **国際カード（Mastercard）：** `5324 1030 0026 8490` *（ロシア国外）*
 * 💳 **ロシア国内カード（МИР）：** `2204 3206 8152 8073` *（ロシア国内）*
-* 📱 **モジュール内から：** モジュールカードの **WebUI** ボタン（更新ボタンのすぐ手前）をタップして **ライトテーマの診断ウィンドウ**（Hybrid-Mount、`com.miui.home`、HOME ロール、`umount_modules`、Rust ランタイムを確認）を開き、**`$`** ボタンをタップすると支払い詳細を確認できます！
+* 📱 **モジュール内：** モジュールカードの **WebUI** ボタン（更新ボタンの左側）で**ライトテーマ診断画面**（Hybrid-Mount、`com.miui.home`、HOME 役割、`umount_modules`、Rust ランタイム、Theme DRM 保護）を開き、カードの **`$`** ボタン（または WebUI 内の `DONATE.md`）でサポートページを開けます。
 * 📄 **詳細情報：** [DONATE.md](../DONATE.md)（支払い方法は [`donate.json`](../donate.json) 経由で同期されています）。
 
 ---
@@ -115,15 +115,21 @@ HyperOS 3 と HyperOS 4 ではランチャーのアーキテクチャが完全�
 </details>
 
 <details>
-<summary><b>なぜ HyperOS 4（約 174 MB）は HyperOS 3（約 97 MB）よりサイズが大きいのですか？</b></summary>
+<summary><b>なぜ HyperOS 4（約 157 MB）は HyperOS 3（約 97 MB）より大きいのですか？</b></summary>
 
-HyperOS 4 から、Xiaomi はシステムランチャーの一部を **Rust/Flutter** エンジン（`libhyper_os_flutter.so` + `hyperos.rustruntime.jar`）へ移行しました。グローバル版 POCO ROM にはこれらのライブラリが含まれていないため、`HOS4_*` モジュールには公式ランタイムがクリーンに同梱されています。
+HyperOS 4 から Xiaomi はランチャーの一部を **Rust/Flutter** に移行しました。`HyperOSLauncher.apk` には AOT コンパイル済みネイティブライブラリ（`libapp.so` + `libapp_launcher.so`、約 61 MB）と CN テーマ／アイコンが含まれ、ROM 内蔵の `hyperos.rustruntime.v5` を使用します。
 </details>
 
 <details>
 <summary><b>KernelSU / Magisk の「更新」ボタンは機能しますか？</b></summary>
 
 はい！すべてのリリースには `update.json`（HOS4）または `update-hos3.json`（HOS3）を直接指す `updateJson` が含まれています。新しいランチャーバージョンがリリースされたら、Root マネージャー内で **更新** をタップするだけです。
+</details>
+
+<details>
+<summary><b>長時間スリープ後にロック解除するとデスクトップの読み込みスピナーが出た理由は？</b></summary>
+
+これは**正常な動作ではありません**。HyperOS 4（`com.miui.home` `8.01.*` Rust/Flutter）では、古い未署名ファイルが `/data/system/theme/miui_mod_icons` に残っていると約 8 時間ごとに `ThemeReceiver-drm`（`DRM_ERROR_ASSET_NOT_MATCH` → `CONFIG_THEME_CHANGED`）が発火し、ロック解除時に Flutter エンジンが再読み込みされます。**POCOCNLauncher** はインストール時、毎回の起動時、および **Action** / **WebUI** で自動清掃・保護します。
 </details>
 
 ---

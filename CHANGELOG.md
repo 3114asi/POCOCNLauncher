@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-26 — Fix 8-Hour Unlock Desktop Reload Spinner (`ThemeReceiver-drm`), 20-Language WebUI & Docs Sync
+* **Root-Cause Fix for Intermittent Desktop Loading Spinner on Unlock:**
+  * On HyperOS 4 (`com.miui.home` `8.01.*` Rust/Flutter), stale unsigned files in `/data/system/theme/miui_mod_icons` (left over by legacy CN-icon scripts) triggered Xiaomi's ~8-hour `ThemeReceiver-drm` check (`DRM_ERROR_ASSET_NOT_MATCH`). Because `/data/system/theme/miui_mod_icons` is owned by `system_theme:system_theme` (`0755`), `system_server` (`uid=1000`) could not delete it, yet still emitted `CONFIG_THEME_CHANGED` (`0x00400000`). Since HyperOS 4 disables `relaunch_keep_engine`, the launcher detached and cold-restarted its Flutter/Dart engine on the next unlock — showing a desktop loading/refresh spinner.
+  * Added automatic cleanup (`cleanup_theme_drm_trap`) in `module/service.sh` (every boot), `module/customize.sh` (on install/update, localized across all 20 languages), and `module/action.sh` (on tap) to remove stale `/data/system/theme/miui_mod_icons` and `/data/system/theme/default`, clear `/data/system/theme_magic/customized_icons/*`, and truncate `drm.log` entries containing `miui_mod_icons`. `IconCustomizer` natively reads `/product/media/theme/miui_mod_icons/` mounted by the module, which `ThemeReceiver-drm` never scans.
+* **WebUI Diagnostics (`module/webroot/index.html`):**
+  * Expanded `I18N` from 5 to all **20 languages** (`en`, `ru`, `zh`, `zh_tw`, `es`, `pt`, `id`, `tr`, `hi`, `ar`, `vi`, `th`, `de`, `fr`, `it`, `pl`, `uk`, `ja`, `ko`, `fa`) with full index parity (0–35) and automatic RTL (`dir="rtl"`) for `ar`/`fa`.
+  * Updated Rust/Flutter runtime check to detect the system runtime on HyperOS 4 (`launcherMode=rust_flutter`, `rust.runtime_version`, `init.svc.hyos_spawner`).
+  * Added **Theme DRM Guard** diagnostic check confirming no conflicting `/data/system/theme/miui_mod_icons` remains.
+* **Documentation (`README.md` & `docs/README.*.md`):**
+  * Updated all 20 READMEs to reflect native system Rust/Flutter runtime on HOS4 (`~157 MB` vs `~97 MB`), the standalone `$` support button on the module card + WebUI diagnostics, and added **FAQ #4** explaining the unlock reload spinner fix.
+
 ## 2026-12-22 — Full 20-Language Documentation & Auto-Updater Sync
 * **Localized Documentation (`docs/README.*.md`):**
   * Translated all 19 localized README files (`ru`, `uk`, `pl`, `de`, `fr`, `es`, `pt-BR`, `it`, `tr`, `id`, `zh-CN`, `zh-TW`, `ja`, `ko`, `vi`, `th`, `hi`, `ar`, `fa`) to full parity with `README.md` (all comparison tables, installation steps, Hybrid-Mount notes, Multilingual Installer, Support section, 3 FAQ items, SEO tags, and `HOS4_8.01.03.1383` release tag).

@@ -18,6 +18,20 @@ if [ "$IS_MAGISK" -eq 0 ] && { [ ! -d "$HM_DIR" ] || [ -f "$HM_DIR/disable" ] ||
   echo "[!] Install Hybrid-Mount for proper POCOCNLauncher operation."
   echo ""
 fi
+
+if [ -d /data/adb/modules/poco_cn_launcher/system/product/media/theme ]; then
+  if [ -e /data/system/theme/miui_mod_icons ] || [ -e /data/system/theme/default ]; then
+    rm -rf /data/system/theme/miui_mod_icons /data/system/theme/default 2>/dev/null || true
+    rm -rf /data/system/theme_magic/customized_icons/* 2>/dev/null || true
+    if [ -f /data/system/theme_magic/drm.log ] && grep -q 'miui_mod_icons' /data/system/theme_magic/drm.log 2>/dev/null; then
+      : > /data/system/theme_magic/drm.log 2>/dev/null || true
+    fi
+    echo "[+] Fixed: removed stale /data/system/theme/miui_mod_icons (8h reload loop)."
+  else
+    echo "[OK] Theme DRM status: clean (no 8h launcher reload loop)."
+  fi
+  echo ""
+fi
 echo "Thank you for using POCOCNLauncher!"
 echo "If smooth HyperOS animations make your phone"
 echo "feel like a true flagship, consider supporting"
