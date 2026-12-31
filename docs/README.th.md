@@ -55,7 +55,7 @@ HyperOS 3 และ HyperOS 4 ใช้สถาปัตยกรรมลอ�
 
 | สาขา | รูปแบบเวอร์ชัน | เวอร์ชันปัจจุบัน | สถาปัตยกรรม | ระบบเป้าหมาย |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter** (ใช้รันไทม์ระบบ) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1675`** | **Rust / Flutter** (ใช้รันไทม์ระบบ) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX** (บิลด์เสถียรสุดท้ายของ HOS3) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **อัปเดตอัตโนมัติแยกตามสาขาอย่างชาญฉลาด:**
@@ -68,7 +68,7 @@ HyperOS 3 และ HyperOS 4 ใช้สถาปัตยกรรมลอ�
 
 ### 1. ดาวน์โหลดไฟล์ ZIP ที่ตรงกับรอมของคุณ
 👉 ไปที่ [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) แล้วดาวน์โหลด:
-* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — สำหรับ **HyperOS 4**
+* `POCOCNLauncher-HOS4_8.01.03.1675.zip` — สำหรับ **HyperOS 4**
 * `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — สำหรับ **HyperOS 3**
 
 ### 2. แฟลชใน Root Manager ของคุณ

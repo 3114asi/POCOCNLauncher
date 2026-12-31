@@ -1,5 +1,9 @@
 # Changelog
 
+## HOS4_8.01.03.1675 (2026-12-31)
+* **HyperOS 4 Branch (`update.json`):**
+  * Updated CN HyperOS Launcher to `8.01.03.1675` (`RELEASE-8.01.03.1675-261221-12281611-R`, `versionCode: 801031675`).
+
 ## HOS4_8.01.03.1383-r2 & HOS3_7.50.06.2593-r2 (2026-12-27)
 * **Module Maintenance Release (`versionCode`: HOS4 `801031384`, HOS3 `750062594`):**
   * Triggers OTA updates in KernelSU / KernelSU-Next / Magisk / APatch for all existing users while keeping the proven CN Launcher APKs (`8.01.03.1383` for HyperOS 4, `7.50.06.2593` for HyperOS 3).

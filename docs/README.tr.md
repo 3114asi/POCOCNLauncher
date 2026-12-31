@@ -55,7 +55,7 @@ HyperOS 3 ve HyperOS 4 tamamen farklı başlatıcı mimarileri kullanır; bu ned
 
 | Dal | Sürüm Formatı | Güncel Sürüm | Mimari | Hedef Sistem |
 | :--- | :--- | :--- | :--- | :--- |
-| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1383-r2`** | **Rust / Flutter** (sistem çalışma zamanı) | Android 17 / HyperOS 4 Global, EEA, RU |
+| **HyperOS 4** | `HOS4_<launcher_ver>` | **`HOS4_8.01.03.1675`** | **Rust / Flutter** (sistem çalışma zamanı) | Android 17 / HyperOS 4 Global, EEA, RU |
 | **HyperOS 3** | `HOS3_<launcher_ver>` | **`HOS3_7.50.06.2593-r2`** | **Java / DEX** (Son kararlı HOS3 derlemesi) | Android 15–16 / HyperOS 3 Global, EEA, RU |
 
 > 🔄 **Akıllı Dal Otomatik Güncellemeleri:**
@@ -68,7 +68,7 @@ HyperOS 3 ve HyperOS 4 tamamen farklı başlatıcı mimarileri kullanır; bu ned
 
 ### 1. ROM'unuz için doğru ZIP dosyasını indirin
 👉 [**GitHub Releases**](https://github.com/3114asi/POCOCNLauncher/releases) sayfasına gidin ve indirin:
-* `POCOCNLauncher-HOS4_8.01.03.1383-r2.zip` — **HyperOS 4** için
+* `POCOCNLauncher-HOS4_8.01.03.1675.zip` — **HyperOS 4** için
 * `POCOCNLauncher-HOS3_7.50.06.2593-r2.zip` — **HyperOS 3** için
 
 ### 2. Root Yöneticinizde Flaşlayın
